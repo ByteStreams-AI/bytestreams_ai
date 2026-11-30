@@ -1,5 +1,7 @@
 {# USAGE: Copy this file and rename to YYYY-MM-DD-your-slug.md
-   Example: 2026-05-28-how-to-automate-client-onboarding.md #}
+   Example: 2026-05-28-how-to-automate-client-onboarding.md
+   The layout (src/_layouts/post.njk) adds the ScorePulse hook paragraph after
+   the post body, so don't write it into the post. #}
 ---
 title: "Post Title Here"
 description: "140–160 character meta description. Include the primary keyword naturally. This controls the Google search snippet."

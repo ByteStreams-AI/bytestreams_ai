@@ -37,7 +37,7 @@ These are ongoing growth actions — not one-time code tasks:
 - **Google Search Console** — Set up domain verification and sitemap submission before first deploy.
 - **Directory listings** — Product Hunt, G2, Capterra, GetApp, Clutch.co. Each is a backlink + independent traffic source.
 - **Backlinks** — Target industry blogs, local business journals, trade publications. One editorial mention outweighs all on-page SEO.
-- **Content marketing** — One blog post/month targeting a long-tail keyword. Write it as `src/posts/YYYY-MM-DD-slug.md`; it publishes at `/blog/slug/` and joins the sitemap automatically.
+- **Content marketing** — One blog post/month targeting a long-tail keyword. Write it as `src/posts/YYYY-MM-DD-slug.md`; it publishes at `/blog/slug/` and joins the sitemap automatically. `src/_layouts/post.njk` adds the ScorePulse hook paragraph to the end of every post dated 2026-11-30 or later, so don't write it into the post body. Every post also needs its `twitter/` and `linkedin/` drafts: run `npm run social -- YYYY-MM-DD-slug` and review both files before calling the post done (full steps in `developer/blog-publishing-operations.md`).
 - **Social proof / press** — Add media coverage and customer quotes to the homepage. Link back from the source.
 - **Page speed** — Run Lighthouse monthly. Target LCP < 2.5s. Core Web Vitals are ranking signals.
 
@@ -287,3 +287,36 @@ product is, and without a trademark symbol.
 - `tools.html`, `index.html`, `privacy.html`, `sms-terms.html`
 - `src/_data/sitemapPages.js` — `/tools` `lastmod` → 2026-11-29
 - `README.md`, `AGENTS.md` *(this file)*
+
+---
+
+## 2026-11-30 — `feat/cms-prior-auth-post`
+
+**Agent:** Claude Code
+
+Published the owner's CMS prior authorization post and made its ScorePulse closing
+paragraph standard on new posts.
+
+### Changes Made
+- **Blog post** — `src/posts/2026-11-30-cms-prior-authorization-going-digital.md`, from the
+  owner's draft. Three sentences were reworded because the post is dated a month before the
+  January 1, 2027 payer deadline.
+- **ScorePulse hook** (`src/_layouts/post.njk`) — the layout adds the ScorePulse paragraph to
+  the end of every post dated 2026-11-30 or later. Older posts are unchanged. The wording
+  lives only in the layout.
+- **Social drafts** — generated with `npm run social`, then corrected by hand: stale deadline
+  wording, one tweet over 280 characters, and an off-topic hashtag.
+- **Runbook** (`developer/blog-publishing-operations.md`) — the social files are a required
+  step with a missing-file check, and the deploy note no longer says post-only pushes skip
+  the deploy.
+
+The owner deployed the post by hand with `wrangler deploy` before it was committed. This
+branch brings the repo in line with the live site.
+
+### Files Modified
+- `src/posts/2026-11-30-cms-prior-authorization-going-digital.md` *(new)*
+- `twitter/2026-11-30-cms-prior-authorization-going-digital.md` *(new)*
+- `linkedin/2026-11-30-cms-prior-authorization-going-digital.md` *(new)*
+- `src/_layouts/post.njk`, `src/posts/_template.md`
+- `developer/blog-publishing-operations.md`
+- `AGENTS.md` *(this file)*
