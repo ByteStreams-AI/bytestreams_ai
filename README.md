@@ -21,7 +21,7 @@ and the layout in `site/*.png`:
   nav is Services (dropdown) / Products / Case Studies / About / Blog, with Contact shown only in the phone menu
 - **Footer** — Row-based site map next to brand block:
   - Company -> About -> Healthcare Consulting -> AI & Data Services -> Case Studies -> Customer Login
-  - Product -> Products & Tools / DialTone.menu / DialTone.med / SupplyFlow or How We Build (varies by page)
+  - Product -> Products & Tools / DialTone.menu / DialTone.med / ScorePulse or How We Build (varies by page)
   - Legal -> Privacy -> Terms -> SMS Terms -> Cookie Policy
   - Social icons link to LinkedIn, X / Twitter, and GitHub
 - **Legal pages** — Dedicated `privacy.html`, `terms.html`, `cookies.html`,
