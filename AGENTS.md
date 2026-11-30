@@ -260,3 +260,30 @@ the field is already hidden off-screen by `.honeypot` in `_contact-form.scss`.
 - `src/posts/2026-06-03-claude-dynamic-workflows.md`
 - `src/posts/2026-07-07-S3-becomes-self-described-data-lake.md`
 - `AGENTS.md` *(this file)*
+
+---
+
+## 2026-11-29 — `feat/scorepulse-products`
+
+**Agent:** Claude Code
+
+Added ScorePulse to the site at the owner's request, ahead of first outreach.
+
+### Changes Made
+- **Products page** (`tools.html`) — new **ScorePulse by ByteStreams** card in the third
+  slot (`#scorepulse`, status "Booking Pilots", CTA to the contact form). DialTone.menu moved
+  to the fourth slot. The SupplyFlow card was removed.
+- **Structured data** — `tools.html` ItemList now lists ScorePulse as a `Service`, since it is
+  sold as an assessment service, and drops SupplyFlow. Homepage FAQ JSON-LD names ScorePulse instead of
+  SupplyFlow.
+- **Meta** — `tools.html` description, keywords, Open Graph and Twitter text name ScorePulse.
+- **Footer** — the "SupplyFlow (coming soon)" link, which pointed at the removed card, is now
+  a ScorePulse link to `tools.html#scorepulse` on the three pages that had it.
+
+The card carries no pricing. The name is shown with the company name, as every ByteStreams
+product is, and without a trademark symbol.
+
+### Files Modified
+- `tools.html`, `index.html`, `privacy.html`, `sms-terms.html`
+- `src/_data/sitemapPages.js` — `/tools` `lastmod` → 2026-11-29
+- `README.md`, `AGENTS.md` *(this file)*
