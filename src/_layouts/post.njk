@@ -64,6 +64,12 @@
             <!-- Post body — Markdown renders here -->
             <div class="blog-post__body">
                 {{ content | safe }}
+
+                {# ScorePulse hook: closes every post dated 2026-11-30 or later.
+                   Edit the wording here, not in the posts. #}
+                {% if (page.date | dateISO) >= "2026-11-30" %}
+                <p>Running a heart failure or low back pain practice in Medicare's Ambulatory Specialty Model? There, a stalled prior authorization can cost you twice: revenue lost today, and a lower Medicare payment two years from now. <a href="/tools#scorepulse">ScorePulse by ByteStreams</a> finds each one in your own data and shows you both numbers. We're booking pilot assessments now.</p>
+                {% endif %}
             </div>
 
             <!-- Post footer -->
