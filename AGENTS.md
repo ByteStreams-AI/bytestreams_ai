@@ -320,3 +320,28 @@ branch brings the repo in line with the live site.
 - `src/_layouts/post.njk`, `src/posts/_template.md`
 - `developer/blog-publishing-operations.md`
 - `AGENTS.md` *(this file)*
+
+---
+
+## 2026-12-01 — `fix/stacked-logo-tagline`
+
+**Agent:** Claude Code
+
+Found while posting the CMS prior authorization thread on X: the link card showed a
+misspelled tagline.
+
+### Changes Made
+- **Stacked logos** (`assets/blue-stacked-logo.png`, `assets/green-stacked-logo.png`) — the
+  tagline read "Smarter Work-lows Stronger Results" (blue) and "Smanter Warkflows, Stronger
+  Results" (green). Both are re-set as "Smarter Workflows, Stronger Results" in Lato Regular,
+  which matches the original lettering. The filled holes in the two "e"s of the green
+  wordmark are now transparent.
+- **Social card** (`assets/og-image.png`) — was a 1024×1536 copy of the blue stacked logo, so
+  X cropped it. It is now the corrected blue logo on white at 1200×630, the size the SEO
+  standard above requires.
+
+The header logo (`blue-side-slim-logo.png`) has no tagline and is unchanged.
+
+### Files Modified
+- `assets/blue-stacked-logo.png`, `assets/green-stacked-logo.png`, `assets/og-image.png`
+- `AGENTS.md` *(this file)*
