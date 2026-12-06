@@ -12,20 +12,23 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 100%; // 16px root per Brand Kit §3.2
+  scroll-padding-top: 100px; // sticky header
+  font-size: 100%;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: $font-primary;
   font-weight: $weight-regular;
+  font-size: $font-size-base;
   line-height: $lh-body;
-  background: var(--bg);
-  color: var(--text);
+  color: $ink;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  @include transition(background-color color, $motion-standard);
+  // Warm paper with a faint grain (an inline SVG noise tile, about 400 bytes)
+  background-color: $paper;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36  0 0 0 0 .28  0 0 0 0 .16  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 img,
@@ -58,73 +61,40 @@ ol {
 }
 
 a {
-  color: $stream-blue;
+  color: $deep-stream;
   text-decoration: none;
+  text-underline-offset: 3px;
   @include transition(color, $motion-micro);
 
   &:hover {
-    color: $flow-blue;
+    color: $stream-blue;
   }
 }
 
-// ---------- Theme tokens (dark-mode-first, per Brand Kit §2.2) ----------
-:root,
-body[data-theme='dark'] {
-  --bg:          #{$void};
-  --surface:    #{$carbon};
-  --elevated:   #{$slate};
-  --border:     #{$edge};
-  --text:       #{$bright};
-  --text-muted: #{$muted};
-  --text-faded: #{$faded};
-
-  --brand:          #{$stream-blue};
-  --brand-hover:    #{$flow-blue};
-  --brand-active:   #{$deep-stream};
-  --brand-gradient: #{$brand-gradient};
-  --hero-bg:        #{$hero-bg-dark};
+// ---------- Theme tokens -------------------------------------------------
+// One light theme. The custom properties stay for pages that style
+// themselves inline (404.html).
+:root {
+  --bg:          #{$paper};
+  --bg-raised:   #{$sheet};
+  --surface:     #{$sheet};
+  --elevated:    #{$paper-deep};
+  --border:      #{$rule};
+  --text:        #{$ink};
+  --text-muted:  #{$ink-soft};
+  --text-faded:  #{$ink-faint};
+  --brand:       #{$stream-blue};
 }
 
-// Alternate light mode per Brand Kit §2.3 (can be toggled by script later)
-body[data-theme='light'] {
-  --bg:          #{$cloud};
-  --surface:    #{$mist};
-  --elevated:   #{$fog};
-  --border:     #{$trace};
-  --text:       #{$ink};
-  --text-muted: #{$graphite};
-  --text-faded: #{$ash};
-
-  --hero-bg: linear-gradient(180deg, $mist 0%, $cloud 100%);
-}
-
-// Selection color — brand blue
 ::selection {
-  background: rgba($stream-blue, 0.35);
-  color: $bright;
+  background: rgba($stream-blue, 0.22);
+  color: $ink;
 }
 
-// Focus ring — accessible, uses brand color
 :focus-visible {
-  outline: 2px solid $flow-blue;
-  outline-offset: 2px;
+  outline: 3px solid rgba($stream-blue, 0.45);
+  outline-offset: 3px;
   border-radius: $radius-sm;
-}
-
-// ---------- Keyframes ---------------------------------------------------
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulseDot {
-  0%, 100% { transform: scale(1);   opacity: 1; }
-  50%      { transform: scale(1.3); opacity: 0.55; }
 }
 
 // Respect prefers-reduced-motion (Brand Kit §8)

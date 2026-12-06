@@ -144,27 +144,6 @@
     window.addEventListener('scroll', updateHeader, { passive: true });
   }
 
-  // ---------- Reveal cards on scroll (stats + features) ---------------
-  const revealables = $$('.stat-card, .feature-card');
-
-  if (revealables.length) {
-    if ('IntersectionObserver' in window) {
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
-      revealables.forEach(el => revealObserver.observe(el));
-    } else {
-      // Fallback: just show them
-      revealables.forEach(el => el.classList.add('is-visible'));
-    }
-  }
-
   // ---------- Contact form (posts to Worker at /api/contact) ----------
   const form      = $('#contactForm');
   const status    = $('#formStatus');
@@ -179,6 +158,7 @@
       const email   = (data.get('email')   || '').toString().trim();
       const message = (data.get('message') || '').toString().trim();
       const website = (data.get('website') || '').toString().trim();
+      const topic   = (data.get('topic')   || '').toString().trim();
 
       if (!name || !email || !message) {
         setStatus('Please fill out all fields.', 'error');
@@ -199,7 +179,13 @@
             Accept: 'application/json',
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify({ name, email, message, website })
+          // The Worker accepts name, email and message, so the topic travels in the message
+          body: JSON.stringify({
+            name,
+            email,
+            message: topic ? `Topic: ${topic}\n\n${message}` : message,
+            website
+          })
         });
 
         const payload = await response.json().catch(() => ({}));

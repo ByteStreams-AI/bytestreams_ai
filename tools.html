@@ -4,19 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="ByteStreams SaaS products and developer tools — DialTone, AuthPulse, ScorePulse, StratifyAI, and Semantic Search. AI-native software engineered for production.">
-    <meta name="theme-color" content="#0D1117">
+    <meta name="theme-color" content="#F5EFE3">
     <title>Products &amp; Tools &mdash; ByteStreams</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/bytestreams-icon-256.svg">
 
-    <!-- Google Fonts: Inter + JetBrains Mono -->
+    <!-- Google Fonts: Newsreader + Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-
-    <!-- Font Awesome icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="dist/css/main.css">
@@ -79,7 +76,7 @@
           "position": 3,
           "item": {
             "@type": "Service",
-            "name": "ScorePulse by ByteStreams",
+            "name": "ScorePulse",
             "serviceType": "Healthcare analytics",
             "description": "An analytics service for specialty practices in Medicare's Ambulatory Specialty Model. It finds the operational failures behind quality scores, such as a missed follow-up or a stalled prior authorization, and puts a dollar figure on each one. Now booking pilot assessments.",
             "provider": { "@type": "Organization", "name": "ByteStreams", "url": "https://bytestreams.ai" },
@@ -124,14 +121,14 @@
     }
     </script>
 </head>
-<body data-theme="dark">
+<body>
 
     <!-- ============== Header ============== -->
     <header class="header" id="siteHeader">
         <div class="header__container">
             <div class="header__brand">
-                <a href="index.html#home" class="header__logo" aria-label="ByteStreams &mdash; home">
-                    <img src="assets/blue-side-slim-logo.png" alt="ByteStreams" class="header__logo-mark" width="198" height="56">
+                <a href="index.html#home" class="header__logo" aria-label="ByteStreams — home">
+                    <img src="assets/blue-side-slim-logo-480.png" alt="ByteStreams" class="header__logo-mark" width="198" height="56">
                 </a>
                 <p class="header__tagline">Smarter Workflows, Stronger Results.</p>
             </div>
@@ -157,7 +154,11 @@
             </nav>
 
             <div class="header__actions">
-                <a href="index.html#contact" class="btn btn--primary btn--sm">Get Started</a>
+                <a href="tel:+18552518277" class="header__phone" aria-label="Call ByteStreams toll-free at 855-251-8277">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg>
+                    <span class="header__phone-text"><small>Toll-free</small>855-251-8277</span>
+                </a>
+                <a href="index.html#contact" class="btn btn--primary btn--sm">Book an Assessment</a>
                 <button class="header__hamburger" id="hamburgerBtn"
                         aria-label="Toggle navigation"
                         aria-controls="primaryNav"
@@ -195,12 +196,8 @@
                         <!-- DialTone.med -->
                         <article class="product-card">
                             <span class="product-card__status product-card__status--live">
-                                <i class="fa-solid fa-circle" style="font-size:6px;" aria-hidden="true"></i>
                                 Live
                             </span>
-                            <div class="product-card__icon" style="color:#10B981;">
-                                <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
-                            </div>
                             <h3 class="product-card__name">DialTone.med</h3>
                             <p class="product-card__tagline">Voice AI for medical practices that need to protect every patient call.</p>
                             <p class="product-card__description">
@@ -212,7 +209,7 @@
                             <div class="product-card__actions">
                                 <a href="https://dialtone.med" class="btn btn--primary btn--sm"
                                    target="_blank" rel="noopener noreferrer">
-                                    Visit Site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    Visit Site <span aria-hidden="true">&nearr;</span>
                                 </a>
                             </div>
                         </article>
@@ -220,12 +217,8 @@
                         <!-- AuthPulse -->
                         <article class="product-card">
                             <span class="product-card__status product-card__status--soon">
-                                <i class="fa-solid fa-clock" style="font-size:8px;" aria-hidden="true"></i>
                                 Early Access
                             </span>
-                            <div class="product-card__icon" style="color:#14B8A6;">
-                                <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
-                            </div>
                             <h3 class="product-card__name">AuthPulse</h3>
                             <p class="product-card__tagline">Every prior auth, on the clock.</p>
                             <p class="product-card__description">
@@ -237,7 +230,7 @@
                             <div class="product-card__actions">
                                 <a href="https://dialtone.med/authpulse" class="btn btn--primary btn--sm"
                                    target="_blank" rel="noopener noreferrer">
-                                    Learn More <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    Learn More <span aria-hidden="true">&nearr;</span>
                                 </a>
                                 <a href="index.html#contact" class="btn btn--ghost btn--sm">
                                     Talk to Us
@@ -248,13 +241,9 @@
                         <!-- ScorePulse -->
                         <article class="product-card" id="scorepulse">
                             <span class="product-card__status product-card__status--soon">
-                                <i class="fa-solid fa-clock" style="font-size:8px;" aria-hidden="true"></i>
                                 Booking Pilots
                             </span>
-                            <div class="product-card__icon" style="color:#F59E0B;">
-                                <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
-                            </div>
-                            <h3 class="product-card__name">ScorePulse by ByteStreams</h3>
+                            <h3 class="product-card__name">ScorePulse</h3>
                             <p class="product-card__tagline">Every missed follow-up, in dollars.</p>
                             <p class="product-card__description">
                                 Analytics for heart failure and low back pain practices in Medicare's
@@ -266,7 +255,7 @@
                             </p>
                             <div class="product-card__actions">
                                 <a href="index.html#contact" class="btn btn--primary btn--sm">
-                                    Talk to Us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    Talk to Us <span aria-hidden="true">&rarr;</span>
                                 </a>
                             </div>
                         </article>
@@ -274,12 +263,8 @@
                         <!-- DialTone.menu -->
                         <article class="product-card">
                             <span class="product-card__status product-card__status--live">
-                                <i class="fa-solid fa-circle" style="font-size:6px;" aria-hidden="true"></i>
                                 Live
                             </span>
-                            <div class="product-card__icon" style="color:#06B6D4;">
-                                <i class="fa-solid fa-utensils" aria-hidden="true"></i>
-                            </div>
                             <h3 class="product-card__name">DialTone.menu</h3>
                             <p class="product-card__tagline">Voice AI for restaurants that can't afford to miss an order.</p>
                             <p class="product-card__description">
@@ -291,7 +276,7 @@
                             <div class="product-card__actions">
                                 <a href="https://dialtone.menu" class="btn btn--primary btn--sm"
                                    target="_blank" rel="noopener noreferrer">
-                                    Visit Site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    Visit Site <span aria-hidden="true">&nearr;</span>
                                 </a>
                             </div>
                         </article>
@@ -300,12 +285,8 @@
                         <!-- StratifyAI -->
                         <article class="product-card">
                             <span class="product-card__status product-card__status--live">
-                                <i class="fa-solid fa-circle" style="font-size:6px;" aria-hidden="true"></i>
                                 Live
                             </span>
-                            <div class="product-card__icon" style="color:#3B82F6;">
-                                <i class="fa-solid fa-brain" aria-hidden="true"></i>
-                            </div>
                             <h3 class="product-card__name">StratifyAI</h3>
                             <p class="product-card__tagline">A unified interface for every major LLM provider.</p>
                             <p class="product-card__description">
@@ -317,7 +298,7 @@
                             <div class="product-card__actions">
                                 <a href="https://github.com/ByteStreams-AI" class="btn btn--primary btn--sm"
                                    target="_blank" rel="noopener noreferrer">
-                                    <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                                    GitHub
                                 </a>
                                 <a href="https://pypi.org/search/?q=stratifyai" class="btn btn--ghost btn--sm"
                                    target="_blank" rel="noopener noreferrer">
@@ -329,12 +310,8 @@
                         <!-- Semantic Search -->
                         <article class="product-card">
                             <span class="product-card__status product-card__status--live">
-                                <i class="fa-solid fa-circle" style="font-size:6px;" aria-hidden="true"></i>
                                 Live
                             </span>
-                            <div class="product-card__icon" style="color:#06B6D4;">
-                                <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>
-                            </div>
                             <h3 class="product-card__name">Semantic Search</h3>
                             <p class="product-card__tagline">Production-grade vector search without the infrastructure overhead.</p>
                             <p class="product-card__description">
@@ -345,7 +322,7 @@
                             </p>
                             <div class="product-card__actions">
                                 <a href="index.html#contact" class="btn btn--primary btn--sm">
-                                    Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    Learn More <span aria-hidden="true">&rarr;</span>
                                 </a>
                             </div>
                         </article>
@@ -364,12 +341,10 @@
         <div class="footer__container">
             <div class="footer__grid">
                 <div class="footer__brand">
-                    <a href="index.html#home" class="footer__logo" aria-label="ByteStreams &mdash; home">
-                        <img src="assets/blue-side-slim-logo.png" alt="ByteStreams" width="198" height="56">
+                    <a href="index.html#home" class="footer__logo" aria-label="ByteStreams — home">
+                        <img src="assets/blue-side-slim-logo-480.png" alt="ByteStreams" width="162" height="46" loading="lazy">
                     </a>
-                    <p class="footer__tagline">
-                        Smarter Workflows, Stronger Results.
-                    </p>
+                    <p class="footer__tagline">Smarter Workflows, Stronger Results.</p>
                 </div>
 
                 <div class="footer__site-map" aria-label="Footer site links">
@@ -388,9 +363,9 @@
                         <p class="footer__site-label">Product</p>
                         <ul class="footer__site-links">
                             <li><a href="tools.html" class="footer__link">Products &amp; Tools</a></li>
-                            <li><a href="https://dialtone.menu" class="footer__link">DialTone.menu</a></li>
                             <li><a href="https://dialtone.med" class="footer__link">DialTone.med</a></li>
-                            <li><a href="index.html#features" class="footer__link">How We Build</a></li>
+                            <li><a href="https://dialtone.med/authpulse" class="footer__link">AuthPulse</a></li>
+                            <li><a href="tools.html#scorepulse" class="footer__link">ScorePulse</a></li>
                         </ul>
                     </div>
 
@@ -407,18 +382,17 @@
             </div>
 
             <div class="footer__bottom">
-                <p class="footer__copyright">
-                    &copy; 2026 ByteStreams. Smarter Workflows, Stronger Results.
-                </p>
+                <p class="footer__copyright">&copy; 2026 ByteStreams. Smarter Workflows, Stronger Results.</p>
+                <a href="tel:+18552518277" class="footer__phone">Toll-free 855-251-8277</a>
                 <div class="footer__social" aria-label="Social links">
-                    <a href="https://www.linkedin.com/company/bytestreams/" class="footer__social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-                    <a href="https://x.com/byte_streams" class="footer__social-link" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-                    <a href="https://github.com/ByteStreams-AI" class="footer__social-link" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/company/bytestreams/" class="footer__social-link">LinkedIn</a>
+                    <a href="https://x.com/byte_streams" class="footer__social-link">X</a>
+                    <a href="https://github.com/ByteStreams-AI" class="footer__social-link">GitHub</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <script src="js/main.js?v=20261123a" defer></script>
+    <script src="js/main.js?v=20261206a" defer></script>
 </body>
 </html>

@@ -1,99 +1,65 @@
 // =========================================================================
 // ByteStreams Design Tokens
-// Sourced from ByteStreams Brand Kit v1.0 — April 2026
+// Brand colours from ByteStreams Brand Kit v1.0 (April 2026).
+// Paper surfaces, ink and depth from the December 2026 redesign.
 // =========================================================================
 
-// ---------- 2.1 Primary Palette -----------------------------------------
-$stream-blue:   #2563EB; // Primary — CTAs, links, primary actions
-$flow-blue:     #3B82F6; // Primary Light — hover states, highlights, info
-$deep-stream:   #1D4ED8; // Primary Dark — active states, emphasis
-$data-teal:     #06B6D4; // Secondary — secondary actions, data viz
-$signal-green:  #10B981; // Accent — success / growth
-$byte-amber:    #F59E0B; // Accent Warm — warning / attention
+// ---------- Brand palette (Brand Kit 2.1) --------------------------------
+$stream-blue:   #2563EB; // Primary — CTAs, primary actions
+$flow-blue:     #3B82F6; // Primary Light — highlights
+$deep-stream:   #1D4ED8; // Primary Dark — links and text on paper
+$data-teal:     #06B6D4; // Secondary — decoration only (too light for text)
+$signal-green:  #10B981; // Accent — success / live
+$byte-amber:    #F59E0B; // Accent Warm — attention
 
-// ---------- 2.2 Dark Mode Palette (Default) -----------------------------
-$void:          #0D1117; // Primary background
-$carbon:        #161B22; // Cards, panels, modals
-$slate:         #21262D; // Elevated containers, navbars
-$edge:          #30363D; // Borders, dividers
-$bright:        #F0F6FC; // Headings, primary content
-$muted:         #8B949E; // Descriptions, labels
-$faded:         #484F58; // Placeholders, disabled
+// ---------- Paper palette ------------------------------------------------
+$paper:       #F5EFE3; // Page background
+$paper-deep:  #ECE3D2; // Recessed panels
+$sheet:       #FFFDF8; // Raised cards
+$field:       #FFFEFC; // Form inputs
+$ink:         #18222F; // Headings, primary text
+$ink-soft:    #465263; // Body text
+$ink-faint:   #5C6777; // Labels, metadata (4.5:1 on paper)
+$rule:        #DCD2BD; // Borders, dividers
+$rule-soft:   #E9E1D0; // Hairlines inside cards
+$rule-strong: #CFC4AC; // Input borders, rules on recessed panels
+$shade:       #4A3818; // Warm shadow colour
 
-// ---------- 2.3 Light Mode Palette (Alternate) --------------------------
-$cloud:         #FFFFFF;
-$mist:          #F6F8FA;
-$fog:           #EAEEF2;
-$trace:         #D0D7DE;
-$ink:           #1F2328;
-$graphite:      #656D76;
-$ash:           #8C959F;
-
-// ---------- 2.4 Semantic Colors -----------------------------------------
-$color-success: $signal-green;
+// ---------- Semantic colours (text-safe on paper) ------------------------
+$color-success: #047857;
 $color-warning: $byte-amber;
-$color-error:   #EF4444;
-$color-info:    $flow-blue;
+$color-error:   #B91C1C;
+$color-info:    $deep-stream;
+$dot-error:     #EF4444;
 
-// ---------- 7. Brand Gradient (135°) ------------------------------------
-$brand-gradient: linear-gradient(135deg, $stream-blue 0%, $data-teal 100%);
-$brand-gradient-soft: linear-gradient(
-  135deg,
-  rgba(37, 99, 235, 0.15) 0%,
-  rgba(6, 182, 212, 0.08) 100%
-);
+// ---------- Brand gradient: the logo's stream colours ---------------------
+$brand-gradient: linear-gradient(90deg, $stream-blue, $data-teal, $signal-green);
 
-// Subtle surface wash for hero / feature backgrounds
-$hero-bg-dark: radial-gradient(
-    ellipse at 80% 20%,
-    rgba(37, 99, 235, 0.18) 0%,
-    rgba(13, 17, 23, 0) 55%
-  ),
-  radial-gradient(
-    ellipse at 10% 90%,
-    rgba(6, 182, 212, 0.12) 0%,
-    rgba(13, 17, 23, 0) 60%
-  ),
-  $void;
-
-// ---------- 3. Typography -----------------------------------------------
+// ---------- Typography ---------------------------------------------------
+$font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
 $font-primary: 'Inter', -apple-system, 'Segoe UI', sans-serif;
 $font-mono:    'JetBrains Mono', 'Fira Code', Consolas, monospace;
 
-// Weights
 $weight-regular: 400;
 $weight-medium:  500;
 $weight-semi:    600;
-$weight-bold:    700;
 
-// Type scale (Brand Kit 3.2 — 16px root)
-$font-size-base:  1rem;      // 16px body
-$font-size-small: 0.875rem;  // 14px captions
-$font-size-tiny:  0.75rem;   // 12px metadata/badges
-$font-size-h4:    1.25rem;   // 20px card headers
-$font-size-h3:    1.5rem;    // 24px subsections
-$font-size-h2:    2rem;      // 32px section headers
-$font-size-h1:    2.5rem;    // 40px page titles
-$font-size-display: 3.5rem;  // Hero headline
-$font-size-display-lg: 4.25rem; // Hero on wide screens
+$font-size-base:  1.0625rem; // 17px body
+$font-size-small: 0.9375rem; // 15px supporting text
+$font-size-tiny:  0.75rem;   // 12px labels
+$font-size-h4:    1.375rem;
+$font-size-h3:    1.625rem;
+$font-size-h2:    2.125rem;
+$font-size-h1:    2.75rem;
 
-// Line heights
-$lh-h1: 1.2;
-$lh-h2: 1.25;
-$lh-h3: 1.3;
-$lh-h4: 1.4;
+$lh-tight: 1.1;
+$lh-heading: 1.25;
 $lh-body: 1.6;
-$lh-small: 1.5;
 
-// Letter spacing
-$ls-h1: -0.025em;
-$ls-h2: -0.02em;
-$ls-h3: -0.015em;
-$ls-h4: -0.01em;
-$ls-small: 0.01em;
-$ls-tiny: 0.02em;
+$ls-display: -0.012em;
+$ls-label: 0.09em;
 
-// ---------- 4.1 Spacing Scale (4px unit) --------------------------------
+// ---------- Spacing scale (4px unit) -------------------------------------
 $space-xs:  4px;
 $space-sm:  8px;
 $space-md:  16px;
@@ -101,35 +67,38 @@ $space-lg:  24px;
 $space-xl:  32px;
 $space-2xl: 48px;
 $space-3xl: 64px;
+$space-4xl: 96px;
 
-// ---------- 4.2 Border Radius -------------------------------------------
-$radius-sm:   4px;
-$radius-md:   8px;
-$radius-lg:   12px;
-$radius-xl:   16px;
+// ---------- Border radius ------------------------------------------------
+$radius-sm:   6px;
+$radius-md:   10px;
+$radius-lg:   14px;
+$radius-xl:   28px;
 $radius-full: 9999px;
 
-// ---------- 8. Motion ---------------------------------------------------
-$motion-micro:    150ms;
+// ---------- Motion -------------------------------------------------------
+$motion-micro:    120ms;
 $motion-standard: 250ms;
-$motion-emphasis: 400ms;
-$motion-data:     600ms;
-
-$ease-out: ease-out;
 $ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
-// ---------- Shadows (dark-mode-first) -----------------------------------
-$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
-$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
-$shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
-$shadow-glow-blue: 0 8px 28px rgba(37, 99, 235, 0.35);
+// ---------- Depth --------------------------------------------------------
+// Raised: a sheet of paper lying on the page.
+$lift: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+       0 1px 1px rgba($shade, 0.06),
+       0 2px 4px rgba($shade, 0.06),
+       0 14px 28px -16px rgba($shade, 0.3);
+// Recessed: a tray pressed into the page.
+$well: inset 0 2px 6px rgba($shade, 0.16),
+       inset 0 0 0 1px rgba($shade, 0.07),
+       0 1px 0 rgba(255, 255, 255, 0.7);
+$inset-field: inset 0 2px 3px rgba($shade, 0.09);
 
-// ---------- Layout ------------------------------------------------------
-$container-max:      1200px;
-$container-max-wide: 1360px;
-$container-padding:  $space-lg;
+// ---------- Layout -------------------------------------------------------
+$container-max:      1240px;
+$container-narrow:   800px;
+$container-padding:  $space-xl;
 
-// ---------- Breakpoints -------------------------------------------------
+// ---------- Breakpoints --------------------------------------------------
 $bp-mobile:  600px;
 $bp-tablet:  900px;
 $bp-desktop: 1024px;

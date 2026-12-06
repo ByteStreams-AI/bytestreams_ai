@@ -1,110 +1,111 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
-// ---------- Contact info rows (left column of contact section) ---------
-.contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: $space-lg;
-}
+// ---------- Contact lines (left column of the contact section) ----------
+.contact-lines {
+  margin-top: 34px;
+  border-top: 1.5px solid $ink;
 
-.contact-info__item {
-  display: flex;
-  align-items: flex-start;
-  gap: $space-md;
-}
+  &__row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: $space-md;
+    align-items: baseline;
+    padding: $space-md 0;
+    border-bottom: 1px solid $rule-soft;
+  }
 
-.contact-info__icon {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  border-radius: $radius-md;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text);
-  font-size: 18px;
-}
+  dt {
+    @include label;
+  }
 
-.contact-info__body {
-  display: flex;
-  flex-direction: column;
-  gap: $space-xs;
-}
+  dd {
+    margin: 0;
+    color: $ink;
+  }
 
-.contact-info__label {
-  font-size: $font-size-base;
-  font-weight: $weight-semi;
-  color: var(--text);
-  margin: 0;
-}
+  a {
+    color: $ink;
 
-.contact-info__value {
-  font-size: $font-size-small;
-  color: var(--text-muted);
-  line-height: $lh-small;
-  margin: 0;
-  white-space: pre-line;
+    &:hover { color: $deep-stream; }
+  }
+
+  &__big {
+    font-family: $font-mono;
+    font-weight: $weight-medium;
+    font-size: 1.875rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: $deep-stream !important;
+
+    @include mobile {
+      font-size: 1.5rem;
+    }
+  }
 }
 
 // ---------- Form card ---------------------------------------------------
 .contact-form {
-  @include surface-card;
-  display: flex;
-  flex-direction: column;
-  gap: $space-md;
-  padding: $space-2xl;
+  @include sheet;
+  display: grid;
+  gap: 18px;
 
   @include mobile {
-    padding: $space-xl;
+    padding: 24px 20px;
+  }
+
+  &__pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__promise {
+    margin: 0;
+    font-size: 0.875rem;
+    color: $ink-faint;
+    text-align: center;
   }
 }
 
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: $space-xs + 2;
-
-  label {
-    color: var(--text);
-    font-weight: $weight-medium;
-    font-size: $font-size-small;
-    letter-spacing: $ls-small;
-  }
+  gap: 7px;
 }
 
+// Inputs are pressed into the card
 .form-control {
   width: 100%;
-  padding: $space-sm + 4 $space-md;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  padding: 13px 14px;
+  background: $field;
+  border: 1px solid $rule-strong;
   border-radius: $radius-md;
-  color: var(--text);
+  box-shadow: $inset-field;
+  color: $ink;
   font-family: $font-primary;
-  font-size: $font-size-base;
+  font-size: 1rem;
   line-height: 1.4;
-  @include transition(border-color box-shadow background-color, $motion-micro);
+  @include transition(border-color box-shadow, $motion-micro);
 
   &::placeholder {
-    color: var(--text-faded);
-  }
-
-  &:hover {
-    border-color: rgba($stream-blue, 0.4);
+    color: $ink-faint;
   }
 
   &:focus,
   &:focus-visible {
     outline: none;
     border-color: $stream-blue;
-    box-shadow: 0 0 0 3px rgba($stream-blue, 0.2);
+    box-shadow: $inset-field, 0 0 0 4px rgba($stream-blue, 0.16);
   }
 }
 
 textarea.form-control {
-  min-height: 140px;
+  min-height: 130px;
   resize: vertical;
 }
 

@@ -2,97 +2,47 @@
 @use '../abstracts/mixins' as *;
 
 .footer {
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-  padding: $space-3xl 0 $space-2xl;
+  border-top: 1.5px solid $ink;
+  padding: 44px 0 36px;
   margin-top: $space-3xl;
+  font-size: $font-size-small;
 
   &__container {
-    @include container($container-max-wide);
+    @include container;
   }
 
   &__grid {
     display: grid;
-    grid-template-columns: minmax(220px, 1.2fr) minmax(420px, 2.8fr);
+    grid-template-columns: 1fr 2fr;
     gap: $space-2xl;
 
-    @media (max-width: 900px) {
+    @include below-tablet {
       grid-template-columns: 1fr;
       gap: $space-xl;
     }
-
-    @include mobile {
-      grid-template-columns: 1fr;
-      gap: $space-xl;
-    }
-  }
-
-  &__brand {
-    display: flex;
-    flex-direction: column;
-    gap: $space-md;
   }
 
   &__logo {
     display: inline-flex;
-    align-items: center;
-    color: var(--text);
-    flex-shrink: 0;
-    align-self: flex-start;
 
     img {
-      height: 56px;
+      height: 46px;
       width: auto;
-      max-width: 260px;
       display: block;
-      vertical-align: middle;
-      object-fit: contain;
     }
   }
 
   &__tagline {
-    font-size: $font-size-small;
-    color: var(--text-muted);
-    max-width: 260px;
-    margin: 0;
-  }
-
-  &__column-title {
-    font-size: $font-size-small;
-    font-weight: $weight-semi;
-    color: var(--text);
-    margin-bottom: $space-md;
-    letter-spacing: 0.02em;
-  }
-
-  &__links {
-    display: flex;
-    flex-direction: column;
-    gap: $space-sm;
-  }
-
-  &__link {
-    color: var(--text-muted);
-    font-size: $font-size-small;
-    @include transition(color, $motion-micro);
-
-    &:hover {
-      color: $flow-blue;
-    }
-  }
-
-  &__site-map {
-    display: flex;
-    flex-direction: column;
-    gap: $space-md;
-    align-self: center;
+    @include label;
+    margin: $space-sm 0 0;
   }
 
   &__site-row {
     display: grid;
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: $space-md;
+    grid-template-columns: 90px minmax(0, 1fr);
     align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid $rule-soft;
 
     @include mobile {
       grid-template-columns: 1fr;
@@ -101,72 +51,57 @@
   }
 
   &__site-label {
-    font-size: $font-size-small;
-    font-weight: $weight-semi;
-    color: var(--text);
+    @include label;
     margin: 0;
-    letter-spacing: 0.02em;
-
-    &::after {
-      content: '\2192'; // right arrow (→)
-      color: var(--text-faded);
-      margin-left: $space-sm;
-    }
   }
 
   &__site-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px; // slightly wider than $space-sm (8px) so links breathe
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    gap: 6px 18px;
+  }
 
-    li {
-      display: inline-flex;
-      align-items: center;
+  &__link {
+    color: $ink-soft;
+
+    &:hover {
+      color: $deep-stream;
     }
   }
 
   &__bottom {
-    border-top: 1px solid var(--border);
-    margin-top: $space-2xl;
-    padding-top: $space-lg;
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     flex-wrap: wrap;
-    gap: $space-md;
+    gap: $space-sm $space-lg;
+    margin-top: $space-xl;
   }
 
   &__copyright {
-    font-size: $font-size-tiny;
-    color: var(--text-faded);
-    letter-spacing: $ls-tiny;
+    font-size: 0.8125rem;
+    color: $ink-faint;
     margin: 0;
+  }
+
+  &__phone {
+    font-family: $font-mono;
+    font-size: 0.8125rem;
+    color: $ink-soft;
+    white-space: nowrap;
   }
 
   &__social {
     display: flex;
-    gap: $space-sm;
+    gap: 18px;
   }
 
   &__social-link {
-    width: 36px;
-    height: 36px;
-    border-radius: $radius-full;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    @include transition(color background-color border-color transform, $motion-standard);
+    font-size: 0.8125rem;
+    color: $ink-soft;
 
     &:hover {
-      color: $bright;
-      background: rgba($stream-blue, 0.15);
-      border-color: rgba($stream-blue, 0.5);
-      transform: translateY(-2px);
+      color: $deep-stream;
     }
   }
 }

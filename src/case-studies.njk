@@ -14,7 +14,7 @@ eleventyExcludeFromCollections: true
 <!DOCTYPE html>
 <html lang="en">
 <head>{% include "head.njk" %}</head>
-<body data-theme="dark">
+<body>
 
 {% include "header.njk" %}
 
@@ -51,7 +51,7 @@ eleventyExcludeFromCollections: true
                     <p class="post-card__excerpt">{{ study.data.description }}</p>
                     <div class="post-card__footer">
                         <a href="{{ study.url }}" class="post-card__cta" aria-label="Read case study: {{ study.data.headline or study.data.title }}">
-                            Read case study <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            Read case study <span aria-hidden="true">&rarr;</span>
                         </a>
                     </div>
                 </article>
@@ -64,6 +64,6 @@ eleventyExcludeFromCollections: true
 
 {% include "footer.njk" %}
 
-<script src="/js/main.js" defer></script>
+<script src="/js/main.js?v=20261206a" defer></script>
 </body>
 </html>

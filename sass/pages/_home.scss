@@ -1,18 +1,24 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
-// ---------- Generic section wrapper ------------------------------------
+// ---------- Generic section wrapper (every page) -------------------------
 .section {
-  padding: $space-3xl 0;
+  padding: $space-4xl 0;
 
-  @include mobile {
-    padding: $space-2xl 0;
+  @include below-tablet {
+    padding: $space-3xl 0;
+  }
+
+  // A section that follows another without a visual break between them
+  &--flush {
+    padding-top: 0;
   }
 
   &__container {
-    @include container($container-max-wide);
+    @include container;
   }
 
+  // Centered page header (legal pages, 404)
   &__header {
     text-align: center;
     max-width: 720px;
@@ -20,120 +26,530 @@
   }
 
   &__title {
-    font-size: $font-size-h1;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    line-height: 1.08;
     margin-bottom: $space-md;
-
-    @include mobile {
-      font-size: $font-size-h2;
-    }
   }
 
   &__subtitle {
-    font-size: 1.0625rem;
-    color: var(--text-muted);
-    line-height: $lh-body;
+    color: $ink-soft;
     margin: 0;
+  }
+
+  &__more {
+    margin: $space-xl 0 0;
+    text-align: center;
   }
 }
 
-// ---------- Hero (site/home.png) ---------------------------------------
-.hero {
-  position: relative;
-  padding: $space-3xl 0 $space-3xl;
-  background: var(--hero-bg);
-  overflow: hidden;
-  min-height: calc(100vh - 80px);
-  display: flex;
-  align-items: center;
+// Two-column section heading: title left, supporting line right
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-2xl;
+  align-items: end;
+  margin-bottom: 44px;
 
-  @include mobile {
-    min-height: auto;
-    padding: $space-2xl 0;
+  @include below-tablet {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
-  &__container {
-    @include container($container-max-wide);
+  &__title {
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    line-height: $lh-tight;
+    margin: 12px 0 0;
+  }
+
+  &__text {
+    max-width: 32em;
+    margin: 0;
+    color: $ink-soft;
+  }
+}
+
+// ---------- Hero ---------------------------------------------------------
+.hero {
+  position: relative;
+  padding: 76px 0 0;
+  overflow: hidden;
+
+  @include below-tablet {
+    padding-top: $space-2xl;
+  }
+
+  // The logo's stream lines, faded out behind the headline
+  &__streams {
+    position: absolute;
+    inset: 40px 0 auto 0;
+    width: 100%;
+    height: 520px;
+    opacity: 0.22;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 72%);
+    mask-image: linear-gradient(90deg, transparent 38%, #000 72%);
+
+    @include below-desktop {
+      display: none;
+    }
+  }
+
+  &__grid {
+    @include container;
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: 1.08fr 0.92fr;
     gap: $space-3xl;
     align-items: center;
 
     @include below-desktop {
       grid-template-columns: 1fr;
-      gap: $space-2xl;
+      gap: 44px;
     }
-  }
-
-  &__content {
-    display: flex;
-    flex-direction: column;
-    gap: $space-lg;
-    max-width: 560px;
-    @include fade-in($motion-emphasis, 0.1s);
   }
 
   &__headline {
-    font-size: $font-size-display;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    font-weight: $weight-bold;
-    margin: 0;
-    color: var(--text);
+    font-size: clamp(2.5rem, 4.6vw, 4.125rem);
+    line-height: 1.04;
+    margin: 18px 0 24px;
 
-    @include wide {
-      font-size: $font-size-display-lg;
-    }
-
-    @include mobile {
-      font-size: 2.25rem;
-    }
-
-    .hero__accent {
-      @include inherit-text-color;
-      display: inline-block;
+    em {
+      font-style: italic;
+      color: $deep-stream;
     }
   }
 
-  &__description {
-    font-size: 1.0625rem;
-    line-height: $lh-body;
-    color: var(--text-muted);
+  &__lead {
+    max-width: 34em;
     margin: 0;
-    max-width: 480px;
+    font-size: 1.1875rem;
+    color: $ink-soft;
   }
 
   &__ctas {
     display: flex;
     flex-wrap: wrap;
-    gap: $space-md;
-    margin-top: $space-sm;
+    gap: 14px;
+    margin: $space-xl 0 20px;
   }
 
-  // Proof metrics sit beside the headline, above the fold
-  &__stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: $space-lg;
-    @include fade-in($motion-emphasis, 0.25s);
+  &__door {
+    margin: 0;
+    font-size: $font-size-small;
+    color: $ink-faint;
+
+    a { text-decoration: underline; }
+  }
+}
+
+// Sample deliverable: two sheets of paper, slightly askew
+.dossier {
+  position: relative;
+  padding: 18px 8px 26px 18px;
+
+  &__back {
+    position: absolute;
+    inset: 30px 0 8px 34px;
+    background: #FBF6EA;
+    border: 1px solid $rule-soft;
+    border-radius: $radius-sm;
+    transform: rotate(2.4deg);
+    box-shadow: $lift;
+  }
+
+  &__sheet {
+    position: relative;
+    background: $sheet;
+    border: 1px solid $rule-soft;
+    border-radius: $radius-sm;
+    padding: 30px 32px 28px;
+    transform: rotate(-1.3deg);
+    box-shadow: $lift, 0 34px 50px -34px rgba($shade, 0.5);
 
     @include mobile {
-      gap: $space-md;
+      padding: 26px 22px 24px;
+    }
+  }
 
-      .stat-card {
-        min-height: 140px;
-        padding: $space-lg;
+  &__title {
+    font-family: $font-display;
+    font-weight: $weight-medium;
+    font-size: 1.625rem;
+    line-height: 1.2;
+    letter-spacing: $ls-display;
+    color: $ink;
+    margin: 6px 0 18px;
+  }
+
+  &__rows {
+    border-top: 1.5px solid $ink;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid $rule-soft;
+    font-size: $font-size-small;
+    color: $ink;
+  }
+
+  &__measures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: $space-sm;
+    }
+
+    span {
+      border-left: 2px solid $data-teal;
+      padding-left: 10px;
+      font-size: 0.8125rem;
+      line-height: 1.35;
+      color: $ink-soft;
+    }
+  }
+
+  // Placeholder text lines
+  &__bars {
+    display: grid;
+    gap: $space-sm;
+    margin-top: 20px;
+
+    span {
+      height: 7px;
+      border-radius: 4px;
+      background: $rule-soft;
+
+      &:nth-child(1) { width: 92%; }
+      &:nth-child(2) { width: 78%; }
+      &:nth-child(3) { width: 85%; }
+      &:nth-child(4) { width: 54%; }
+    }
+  }
+
+  &__stamp {
+    position: absolute;
+    right: 22px;
+    top: 20px;
+    transform: rotate(9deg);
+    font-family: $font-mono;
+    font-weight: $weight-medium;
+    font-size: 0.8125rem;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: $deep-stream;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    padding: 7px 10px 6px;
+    opacity: 0.72;
+  }
+}
+
+// Proof strip: a ruled ledger row of figures
+.proof {
+  margin-top: 72px;
+  border-top: 1.5px solid $ink;
+  border-bottom: 1px solid $rule;
+
+  @include below-tablet {
+    margin-top: $space-2xl;
+  }
+
+  &__grid {
+    @include container;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    @include below-tablet {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__item {
+    padding: 24px 24px 22px 0;
+
+    & + & {
+      border-left: 1px solid $rule;
+      padding-left: 24px;
+    }
+
+    @include below-tablet {
+      &:nth-child(3) { border-left: 0; padding-left: 0; }
+      &:nth-child(n + 3) { border-top: 1px solid $rule; }
+    }
+  }
+
+  &__number {
+    display: block;
+    font-family: $font-mono;
+    font-variant-numeric: tabular-nums;
+    font-weight: $weight-medium;
+    font-size: 2.125rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: $ink;
+  }
+
+  &__label {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: $ink-soft;
+  }
+}
+
+.proof-clients {
+  @include container;
+  padding-top: $space-md;
+  margin-bottom: 0;
+  font-size: 0.875rem;
+  color: $ink-faint;
+}
+
+// ---------- Services: two offer cards -----------------------------------
+.offers {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px;
+  align-items: start;
+
+  @include below-desktop {
+    grid-template-columns: 1fr;
+  }
+
+  > * { min-width: 0; }
+}
+
+.offer {
+  @include sheet;
+  display: flex;
+  flex-direction: column;
+
+  @include mobile {
+    padding: 26px 22px;
+  }
+
+  &__name {
+    font-size: 1.875rem;
+    line-height: 1.15;
+    margin: 10px 0 6px;
+  }
+
+  &__intro {
+    margin: 0;
+    color: $ink-soft;
+  }
+
+  .ledger {
+    margin: 26px 0 30px;
+  }
+
+  .btn {
+    align-self: flex-start;
+  }
+}
+
+// ---------- "How we start": three connected steps -----------------------
+.steps {
+  margin-top: 72px;
+
+  &__list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 44px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 23px;
+      border-top: 2px dashed $rule;
+    }
+
+    @include below-tablet {
+      grid-template-columns: 1fr;
+      gap: 30px;
+
+      &::before { display: none; }
+    }
+  }
+
+  &__number {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: $sheet;
+    border: 1px solid $rule;
+    box-shadow: $lift;
+    font-family: $font-mono;
+    font-weight: $weight-medium;
+    font-size: 1rem;
+    line-height: 1;
+    color: $deep-stream;
+  }
+
+  &__name {
+    font-size: $font-size-h4;
+    margin: 18px 0 8px;
+  }
+
+  &__description {
+    margin: 0;
+    font-size: 0.9875rem;
+    color: $ink-soft;
+  }
+}
+
+// ---------- Products and engagements: a tray recessed into the page -----
+.tray {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 56px 48px;
+  border-radius: $radius-xl;
+  background: $paper-deep;
+  box-shadow: $well;
+
+  @include below-tablet {
+    padding: 40px 24px 28px;
+    border-radius: 20px;
+  }
+
+  // Stream-colour tab on the top edge
+  &::before {
+    content: '';
+    position: absolute;
+    left: 56px;
+    top: 0;
+    width: 132px;
+    height: 4px;
+    border-radius: 0 0 4px 4px;
+    background: $brand-gradient;
+
+    @include below-tablet {
+      left: 24px;
+    }
+  }
+
+  .eyebrow {
+    color: $ink-soft;
+  }
+
+  &__group {
+    @include label($deep-stream);
+    line-height: 1;
+    margin: 0;
+    padding: 26px 0 12px;
+    border-bottom: 1.5px solid $ink;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 250px 1fr 200px 110px;
+    gap: 20px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid $rule-strong;
+
+    @media (max-width: 1099px) {
+      grid-template-columns: 1fr auto;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+
+  &__name {
+    font-size: $font-size-h4;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 0.9688rem;
+    color: $ink-soft;
+
+    @media (max-width: 1099px) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    @include mobile {
+      grid-row: auto;
+    }
+  }
+
+  .pill {
+    justify-self: start;
+    background: $sheet;
+  }
+
+  &__link {
+    justify-self: end;
+    font-size: $font-size-small;
+    white-space: nowrap;
+
+    &:hover { text-decoration: underline; }
+
+    @media (max-width: 1099px) {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+
+  // "Hear it yourself" demo line
+  &__demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    margin-top: 30px;
+    padding: 20px 24px;
+    background: $sheet;
+    border: 1px solid $rule-soft;
+    border-radius: $radius-lg;
+    box-shadow: $lift;
+
+    p {
+      margin: 0;
+      font-size: 0.9688rem;
+      color: $ink-soft;
+    }
+
+    a {
+      margin-left: auto;
+      font-size: 1.25rem;
+
+      @include below-tablet {
+        margin-left: 0;
       }
     }
   }
 }
 
-// ---------- About (site/about.png) -------------------------------------
+// ---------- About -------------------------------------------------------
 .about {
-  &__container {
-    @include container($container-max-wide);
+  &__grid {
+    @include container;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: $space-3xl;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 72px;
     align-items: start;
 
     @include below-desktop {
@@ -143,151 +559,137 @@
   }
 
   &__title {
-    font-size: $font-size-h1;
-    margin-bottom: $space-md;
-
-    @include wide {
-      font-size: 3rem;
-    }
-
-    @include mobile {
-      font-size: $font-size-h2;
-    }
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    line-height: $lh-tight;
+    margin: 12px 0 22px;
   }
 
-  &__body {
-    display: flex;
-    flex-direction: column;
-    gap: $space-md;
-    max-width: 560px;
-
-    p {
-      margin: 0;
-      font-size: 1.0625rem;
-      line-height: $lh-body;
-      color: var(--text-muted);
-    }
+  &__lede {
+    max-width: 24em;
+    font-family: $font-display;
+    font-size: 1.5rem;
+    line-height: 1.35;
+    color: $ink;
   }
 
-  // Legacy single-paragraph variant (kept for backwards compatibility)
-  &__lead {
-    font-size: 1.0625rem;
-    color: var(--text-muted);
-    line-height: $lh-body;
+  &__text {
+    max-width: 34em;
     margin: 0;
-    max-width: 520px;
+    color: $ink-soft;
   }
 
-  &__proof {
-    align-self: center;
-
-    .checklist {
-      margin: 0;
-    }
+  .checklist {
+    margin-top: 26px;
   }
 }
 
-// ---------- Features "How We Build" (site/features.png) ---------------
-.features {
-  background: var(--bg);
+// Founder card
+.founder {
+  @include sheet(26px);
+  margin: 0;
 
-  &__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: $space-lg;
-
-    @include below-desktop {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @include mobile {
-      grid-template-columns: 1fr;
-    }
-  }
-}
-
-// ---------- "Built in Our Lab" products band ----------------------------
-// Tinted so products read as proof, separate from the consulting tracks
-.lab {
-  background: linear-gradient(
-    180deg,
-    rgba($stream-blue, 0.07) 0%,
-    rgba($stream-blue, 0.02) 100%
-  );
-  border-block: 1px solid var(--border);
-}
-
-// ---------- "How We Start" engagement steps -----------------------------
-.steps {
-  margin-top: $space-2xl;
-
-  &__title {
-    text-align: center;
-    font-size: $font-size-h3;
-    margin: 0 0 $space-lg;
-  }
-
-  &__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: $space-lg;
-
-    @include below-desktop {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  &__item {
-    @include surface-card;
+  &__head {
     display: flex;
-    flex-direction: column;
-    gap: $space-sm;
-  }
-
-  &__number {
-    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: $radius-full;
-    background: rgba($stream-blue, 0.18);
-    color: var(--text);
-    font-weight: $weight-bold;
+    gap: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid $rule-soft;
+  }
+
+  &__photo {
+    flex: 0 0 96px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 4px $sheet, 0 0 0 5px $rule, 0 10px 16px -8px rgba($shade, 0.55);
   }
 
   &__name {
-    font-size: 1.125rem;
-    margin: 0;
+    display: block;
+    font-family: $font-display;
+    font-weight: $weight-medium;
+    font-size: $font-size-h4;
+    line-height: 1.2;
+    color: $ink;
   }
 
-  &__description {
-    margin: 0;
-    color: var(--text-muted);
-    line-height: $lh-body;
+  &__role {
+    font-size: $font-size-small;
+    color: $ink-soft;
+  }
+
+  &__quote {
+    margin: 10px 0 0;
+    font-family: $font-display;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: $ink;
   }
 }
 
-// ---------- Contact (site/contact.png) ---------------------------------
+// ---------- "How we build": a numbered list ------------------------------
+.build-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: $space-3xl;
+  border-top: 1.5px solid $ink;
+
+  @include below-tablet {
+    grid-template-columns: 1fr;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    padding: 26px 0;
+    border-bottom: 1px solid $rule;
+  }
+
+  &__num {
+    padding-top: 6px;
+    font-family: $font-mono;
+    font-size: 0.875rem;
+    color: $deep-stream;
+  }
+
+  &__title {
+    font-size: 1.3125rem;
+    line-height: $lh-heading;
+    margin: 0 0 $space-sm;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 0.9688rem;
+    color: $ink-soft;
+  }
+}
+
+// ---------- Contact -----------------------------------------------------
 .contact {
   &__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: $space-3xl;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 72px;
     align-items: start;
 
     @include below-desktop {
       grid-template-columns: 1fr;
-      gap: $space-xl;
+      gap: $space-2xl;
     }
   }
-}
 
-// "See more" link under a section's card grid
-.section__more {
-  margin: $space-xl 0 0;
-  text-align: center;
+  &__title {
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    line-height: $lh-tight;
+    margin: 12px 0 $space-md;
+  }
+
+  &__intro {
+    max-width: 28em;
+    margin: 0;
+    color: $ink-soft;
+  }
 }

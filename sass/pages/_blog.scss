@@ -2,8 +2,7 @@
 @use '../abstracts/mixins' as *;
 
 // =========================================================================
-// Blog — styles for /blog/ listing and individual post pages
-// Uses ByteStreams design tokens from _variables.scss
+// Blog and case studies: listing pages and individual articles
 // =========================================================================
 
 // ---- Breadcrumb ----------------------------------------------------------
@@ -11,139 +10,130 @@
   margin-bottom: $space-lg;
 
   &__list {
+    @include label;
     display: flex;
     flex-wrap: wrap;
-    gap: $space-xs;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    font-size: $font-size-small;
-    color: var(--text-muted);
+    gap: 6px;
 
     li + li::before {
       content: '/';
-      margin-right: $space-xs;
-      color: var(--border);
+      margin-right: 6px;
+      color: $rule-strong;
     }
   }
 
   &__link {
-    color: var(--text-muted);
-    transition: color $motion-micro $ease-out;
+    color: $ink-faint;
 
-    &:hover { color: $flow-blue; }
+    &:hover { color: $deep-stream; }
   }
 }
 
-// ---- Blog Hero -----------------------------------------------------------
+// ---- Listing hero --------------------------------------------------------
 .blog-hero {
-  padding: $space-3xl 0 $space-2xl;
-  background: var(--bg-raised);
-  border-bottom: 1px solid var(--border);
+  padding: 56px 0 0;
+
+  @include below-tablet {
+    padding-top: $space-xl;
+  }
 
   &__container {
-    @include container($container-max);
+    @include container;
+
+    &::after {
+      content: '';
+      display: block;
+      margin-top: 44px;
+      border-top: 1.5px solid $ink;
+    }
   }
 
   &__title {
-    font-size: $font-size-display;
-    font-weight: $weight-bold;
-    color: var(--text);
-    letter-spacing: $ls-h1;
-    line-height: $lh-h1;
-    margin: 0 0 $space-md;
+    font-size: clamp(2.5rem, 4.6vw, 3.75rem);
+    line-height: 1.05;
+    margin: 0 0 20px;
   }
 
   &__subtitle {
-    font-size: $font-size-h4;
-    color: var(--text-muted);
-    max-width: 600px;
+    max-width: 36em;
     margin: 0;
-    line-height: $lh-body;
+    font-size: 1.1875rem;
+    color: $ink-soft;
+  }
+
+  & + .section {
+    padding-top: $space-3xl;
   }
 }
 
-// ---- Blog Listing --------------------------------------------------------
-.blog-listing {
+// ---- Listing -------------------------------------------------------------
+.blog-listing__empty {
+  text-align: center;
+  color: $ink-soft;
   padding: $space-3xl 0;
-
-  &__empty {
-    text-align: center;
-    color: var(--text-muted);
-    padding: $space-3xl 0;
-  }
 }
 
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: $space-xl;
+  gap: 28px;
 
-  @media (max-width: 1024px) { grid-template-columns: repeat(2, 1fr); }
-  @include mobile             { grid-template-columns: 1fr; }
+  @include below-desktop { grid-template-columns: repeat(2, 1fr); }
+  @include mobile        { grid-template-columns: 1fr; }
 }
 
-// ---- Post Card -----------------------------------------------------------
+// ---- Post card -----------------------------------------------------------
 .post-card {
-  background: var(--bg-raised);
-  border: 1px solid var(--border);
-  border-radius: $radius-lg;
-  padding: $space-xl;
+  @include sheet(30px);
   display: flex;
   flex-direction: column;
-  gap: $space-md;
-  transition: border-color $motion-standard $ease-standard,
-              box-shadow   $motion-standard $ease-standard;
+  gap: 14px;
+  @include transition(transform box-shadow, $motion-standard);
 
   &:hover {
-    border-color: $stream-blue;
-    box-shadow: $shadow-glow-blue;
+    transform: translateY(-2px);
+    box-shadow: $lift, 0 24px 34px -24px rgba($shade, 0.45);
+  }
+
+  @include mobile {
+    padding: 26px 22px;
   }
 
   &__meta {
     display: flex;
     align-items: center;
-    gap: $space-md;
     flex-wrap: wrap;
+    gap: 12px;
   }
 
   &__tag {
-    font-size: $font-size-tiny;
-    font-weight: $weight-semi;
-    letter-spacing: $ls-tiny;
-    text-transform: uppercase;
-    color: $stream-blue;
-    background: rgba(37, 99, 235, 0.12);
-    padding: 2px $space-sm;
-    border-radius: $radius-full;
+    @include pill;
+    --dot: #{$stream-blue};
   }
 
   &__date {
+    font-family: $font-mono;
     font-size: $font-size-tiny;
-    color: var(--text-muted);
+    color: $ink-faint;
   }
 
   &__title {
-    font-size: $font-size-h4;
-    font-weight: $weight-semi;
-    color: var(--text);
+    font-size: 1.5rem;
+    line-height: 1.2;
     margin: 0;
-    line-height: $lh-h4;
   }
 
   &__link {
-    color: inherit;
-    transition: color $motion-micro $ease-out;
+    color: $ink;
 
-    &:hover { color: $flow-blue; }
+    &:hover { color: $deep-stream; }
   }
 
   &__excerpt {
-    font-size: $font-size-small;
-    color: var(--text-muted);
-    line-height: $lh-body;
-    margin: 0;
     flex: 1;
+    margin: 0;
+    font-size: $font-size-small;
+    color: $ink-soft;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -156,27 +146,18 @@
     justify-content: space-between;
     margin-top: auto;
     padding-top: $space-md;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid $rule-soft;
   }
 
   &__read-time {
+    font-family: $font-mono;
     font-size: $font-size-tiny;
-    color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    gap: $space-xs;
+    color: $ink-faint;
   }
 
   &__cta {
     font-size: $font-size-small;
-    font-weight: $weight-medium;
-    color: $flow-blue;
-    display: flex;
-    align-items: center;
-    gap: $space-xs;
-    transition: gap $motion-micro $ease-out;
-
-    &:hover { gap: $space-sm; }
+    font-weight: $weight-semi;
   }
 }
 
@@ -187,195 +168,220 @@
   justify-content: center;
   gap: $space-lg;
   margin-top: $space-3xl;
-  padding-top: $space-2xl;
-  border-top: 1px solid var(--border);
+  padding-top: $space-xl;
+  border-top: 1px solid $rule;
 
   &__info {
-    font-size: $font-size-small;
-    color: var(--text-muted);
+    font-family: $font-mono;
+    font-size: $font-size-tiny;
+    color: $ink-faint;
   }
 }
 
-// ---- Individual Post -----------------------------------------------------
+// ---- Article -------------------------------------------------------------
 .blog-post {
-  padding: $space-3xl 0;
+  padding: 56px 0 $space-3xl;
+
+  @include below-tablet {
+    padding-top: $space-xl;
+  }
 
   &__container {
-    @include container($container-max);
-    max-width: 800px;
+    @include container($container-narrow + 2 * $container-padding);
   }
 
   &__header {
-    margin-bottom: $space-3xl;
+    margin-bottom: $space-2xl;
+    padding-bottom: $space-xl;
+    border-bottom: 1.5px solid $ink;
   }
 
   &__title {
-    font-size: $font-size-display;
-    font-weight: $weight-bold;
-    color: var(--text);
-    letter-spacing: $ls-h1;
-    line-height: $lh-h1;
+    font-size: clamp(2.25rem, 4.4vw, 3.25rem);
+    line-height: 1.08;
     margin: $space-md 0;
   }
 
   &__meta {
     display: flex;
     align-items: center;
-    gap: $space-md;
-    color: var(--text-muted);
-    font-size: $font-size-small;
+    gap: 12px;
+    font-family: $font-mono;
+    font-size: 0.8125rem;
+    color: $ink-faint;
   }
 
-  &__divider { color: var(--border); }
-
-  &__read-time {
-    display: flex;
-    align-items: center;
-    gap: $space-xs;
-  }
+  &__divider { color: $rule-strong; }
 
   // Rendered Markdown body
   &__body {
-    font-size: $font-size-base;
-    line-height: $lh-body;
-    color: var(--text-muted);
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: $ink;
 
     h2 {
-      font-size: $font-size-h2;
-      font-weight: $weight-semi;
-      color: var(--text);
-      letter-spacing: $ls-h2;
-      line-height: $lh-h2;
-      margin: $space-3xl 0 $space-lg;
+      font-size: 1.875rem;
+      line-height: 1.2;
+      margin: 56px 0 $space-md;
     }
 
     h3 {
-      font-size: $font-size-h3;
-      font-weight: $weight-semi;
-      color: var(--text);
-      letter-spacing: $ls-h3;
-      line-height: $lh-h3;
-      margin: $space-2xl 0 $space-md;
+      font-size: 1.5rem;
+      line-height: $lh-heading;
+      margin: 40px 0 12px;
     }
 
-    p { margin: 0 0 $space-lg; }
+    p {
+      margin: 0 0 $space-lg;
+      line-height: inherit;
+      color: inherit;
+    }
 
     ul, ol {
-      padding-left: $space-xl;
+      padding-left: 28px;
       margin: 0 0 $space-lg;
+
       li { margin-bottom: $space-sm; }
     }
 
+    ul { list-style: disc; }
+    ol { list-style: decimal; }
+
     a {
-      color: $flow-blue;
-      &:hover { color: $stream-blue; }
+      text-decoration: underline;
     }
 
     code {
-      font-family: $font-mono;
       font-size: 0.875em;
-      background: var(--bg-raised);
-      border: 1px solid var(--border);
-      border-radius: $radius-sm;
-      padding: 2px 6px;
     }
 
     pre {
-      background: var(--bg-raised);
-      border: 1px solid var(--border);
-      border-radius: $radius-md;
+      margin: 0 0 $space-lg;
       padding: $space-lg;
       overflow-x: auto;
-      margin: 0 0 $space-lg;
+      background: $sheet;
+      border: 1px solid $rule;
+      border-radius: $radius-md;
+      box-shadow: $inset-field;
 
       code {
         background: none;
-        border: none;
         padding: 0;
-        font-size: $font-size-small;
+        font-size: 0.875rem;
+        line-height: 1.6;
       }
     }
 
     blockquote {
-      border-left: 3px solid $stream-blue;
-      padding: $space-sm $space-lg;
       margin: 0 0 $space-lg;
-      color: var(--text-muted);
-      font-style: italic;
+      padding: $space-xs 0 $space-xs $space-lg;
+      border-left: 3px solid $stream-blue;
+      font-family: $font-display;
+      font-size: 1.3125rem;
+      line-height: 1.45;
+
+      p:last-child { margin-bottom: 0; }
     }
 
     hr {
       border: none;
-      border-top: 1px solid var(--border);
-      margin: $space-3xl 0;
+      border-top: 1px solid $rule;
+      margin: 56px 0;
     }
-
-    strong { color: var(--text); font-weight: $weight-semi; }
 
     img {
       max-width: 100%;
       height: auto;
-      border-radius: $radius-md;
       margin: $space-lg 0;
+      border-radius: $radius-md;
+      box-shadow: $lift;
+    }
+
+    table {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+      margin: $space-lg 0;
+      font-size: $font-size-small;
+      line-height: 1.5;
+
+      th,
+      td {
+        padding: 10px 14px 10px 0;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid $rule;
+      }
+
+      th {
+        @include label;
+        border-bottom: 1.5px solid $ink;
+        white-space: nowrap;
+      }
     }
   }
 
   &__footer {
     margin-top: $space-3xl;
-    padding-top: $space-2xl;
-    border-top: 1px solid var(--border);
+    padding-top: $space-xl;
+    border-top: 1.5px solid $ink;
   }
 }
 
-// ---- Post tag badge (used in individual post header) ---------------------
+// ---- Category tag in an article header -----------------------------------
 .post-tag {
-  display: inline-block;
-  font-size: $font-size-tiny;
-  font-weight: $weight-semi;
-  letter-spacing: $ls-tiny;
-  text-transform: uppercase;
-  color: $data-teal;
-  background: rgba(6, 182, 212, 0.12);
-  padding: 3px $space-sm;
-  border-radius: $radius-full;
+  @include pill;
+  --dot: #{$data-teal};
 }
 
-// ---- Case studies (reuse .blog-post shell) -------------------------------
+// ---- Case studies (reuse the article shell) ------------------------------
 .case-study {
+  // The results row below carries the ink rule, so the header drops its own
+  .blog-post__header {
+    margin-bottom: $space-xl;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
   &__summary {
-    font-size: $font-size-h4;
-    color: var(--text-muted);
     margin: $space-md 0 0;
+    font-family: $font-display;
+    font-size: $font-size-h4;
+    line-height: 1.4;
+    color: $ink;
   }
 
   &__facts {
-    display: grid;
-    gap: $space-sm;
     margin: $space-lg 0 0;
+    border-top: 1px solid $rule;
     font-size: $font-size-small;
 
     div {
-      display: flex;
-      gap: $space-sm;
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: $space-md;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid $rule-soft;
     }
 
     dt {
-      min-width: 72px;
-      color: var(--text-muted);
-      font-weight: $weight-medium;
+      @include label;
     }
 
     dd {
       margin: 0;
-      color: var(--text);
+      color: $ink;
     }
   }
 
+  // Results: each figure sits under its own ink rule, so the row can wrap
   &__metrics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: $space-md;
-    margin: $space-xl 0;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0 $space-lg;
+    margin: 0 0 $space-2xl;
 
     // Four metrics read better as 2×2 than 3 + 1
     &:has(> :nth-child(4):last-child) {
@@ -387,7 +393,8 @@
     }
 
     .stat-card {
-      min-height: 0;
+      border-top: 1.5px solid $ink;
+      padding: 18px 0 $space-lg;
     }
   }
 
@@ -400,35 +407,7 @@
     p {
       flex-basis: 100%;
       margin: 0;
-      color: var(--text-muted);
+      color: $ink-soft;
     }
-  }
-}
-
-// ---- Tables in post / case-study bodies ----------------------------------
-.blog-post__body table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: $space-lg 0;
-  font-size: $font-size-small;
-  display: block;
-  overflow-x: auto;
-
-  th,
-  td {
-    padding: $space-sm $space-md;
-    text-align: left;
-    vertical-align: top;
-    border-bottom: 1px solid var(--border);
-  }
-
-  th {
-    color: var(--text);
-    font-weight: $weight-semi;
-    background: var(--surface);
-  }
-
-  td:first-child {
-    color: var(--text);
   }
 }
