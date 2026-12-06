@@ -37,9 +37,19 @@ These are ongoing growth actions — not one-time code tasks:
 - **Google Search Console** — Set up domain verification and sitemap submission before first deploy.
 - **Directory listings** — Product Hunt, G2, Capterra, GetApp, Clutch.co. Each is a backlink + independent traffic source.
 - **Backlinks** — Target industry blogs, local business journals, trade publications. One editorial mention outweighs all on-page SEO.
-- **Content marketing** — One blog post/month targeting a long-tail keyword. Write it as `src/posts/YYYY-MM-DD-slug.md`; it publishes at `/blog/slug/` and joins the sitemap automatically. `src/_layouts/post.njk` adds the ScorePulse hook paragraph to the end of every post dated 2026-11-30 or later, so don't write it into the post body. Every post also needs its `twitter/` and `linkedin/` drafts: run `npm run social -- YYYY-MM-DD-slug` and review both files before calling the post done (full steps in `developer/blog-publishing-operations.md`).
+- **Content marketing** — Two blog posts a week, one per subject (see Publishing Cadence below), each targeting a long-tail keyword. Write it as `src/posts/YYYY-MM-DD-slug.md`; it publishes at `/blog/slug/` and joins the sitemap automatically. `src/_layouts/post.njk` adds the ScorePulse hook paragraph to the end of every post dated 2026-11-30 or later, so don't write it into the post body. Every post also needs its `twitter/` and `linkedin/` drafts: run `npm run social -- YYYY-MM-DD-slug` and review both files before calling the post done (full steps in `developer/blog-publishing-operations.md`).
 - **Social proof / press** — Add media coverage and customer quotes to the homepage. Link back from the source.
 - **Page speed** — Run Lighthouse monthly. Target LCP < 2.5s. Core Web Vitals are ranking signals.
+
+### Publishing Cadence
+Set by the owner on 2026-12-01. Two blog posts a week, one per subject, and no more: the aim is a larger audience without saturating it.
+
+- **Healthcare** — one post a week, on Monday. Plan these ahead around regulatory dates (CMS deadlines, OCR enforcement).
+- **Data engineering + AI** — one post a week, on Thursday. These react to releases and announcements, so publish within a few days of the news.
+- **Social** — post the LinkedIn post and the X thread the day the blog post goes live or the next morning. Never post them earlier, because the blog link would be dead. Healthcare leads on LinkedIn; data engineering + AI goes to both.
+- **Dates** — the date in a post's filename is its publication date, and its `twitter/` and `linkedin/` files share that name. `draft: true` is what holds a post back, not the date, so rename all three files if the publication date changes.
+- **Missed week** — if a week can't carry both posts, skip one. Don't double up the following week.
+- **Dates are targets** — added by the owner on 2026-12-02. A scheduled date can move with the traction of the previous post: the owner publishes the next post once activity on the previous one has declined significantly. Treat the Monday and Thursday slots as the plan, not a rule to enforce. The cap of two posts a week still holds when dates move.
 
 ---
 
@@ -345,3 +355,68 @@ The header logo (`blue-side-slim-logo.png`) has no tagline and is unchanged.
 ### Files Modified
 - `assets/blue-stacked-logo.png`, `assets/green-stacked-logo.png`, `assets/og-image.png`
 - `AGENTS.md` *(this file)*
+
+---
+
+## 2026-12-06 — `feat/healthcare-light-redesign`
+
+**Agent:** Claude Code
+
+The owner asked for a new look that is "more perceptive, tactile and less cookie cutter",
+chose light and warm with the same brand colours, made the site healthcare-centric, and
+supplied a toll-free number. The homepage was agreed as a local mockup first (not in the
+repository), then applied to the whole site.
+
+This branch also carries edits that were uncommitted in the owner's `main` working tree, so
+the redesign does not undo them: ScorePulse shown without "by ByteStreams" (`tools.html`,
+`src/_layouts/post.njk`), `/tools` in the sitemap data, and the Publishing Cadence section above.
+
+### Changes Made
+- **Design system** (all Sass partials) — warm paper background, ink text, the brand colours
+  unchanged. Newsreader serif for headlines, Inter for body, JetBrains Mono for labels and
+  figures. Raised "sheet" cards, a recessed "tray", pressable buttons, ruled lists in place of
+  card grids. No dark sections and no `data-theme` attribute. Font Awesome is removed from
+  every page except `portal.html` and `admin.html`, which keep their own inline styles and
+  were not restyled.
+- **Homepage** (`index.html`) — rewritten for healthcare: new hero, sample assessment sheet,
+  proof strip, two service cards, "Built in Our Lab" with DialTone.med, AuthPulse, ScorePulse
+  and three consulting engagements, founder card (Steve Cotton), numbered standards, and a
+  contact block. DialTone.menu and StratifyAI are off the homepage. Title, description,
+  keywords, Open Graph, Twitter and both JSON-LD blocks are rewritten to match.
+- **Phone numbers** — toll-free **855-251-8277** in the header and footer of every page, the
+  hero, the contact block and the Organization JSON-LD. The DialTone.med demo line
+  629-600-1047 appears once, in the lab band. Numbers in the legal pages are unchanged.
+- **AI & Data Services** (`ai-data-services.html`) — reframed from mid-size companies to
+  healthcare organizations: meta tags, JSON-LD, hero and card copy. The offers are the same.
+- **Header and footer** — same markup on every static page and in the Eleventy includes. The
+  footer Product row is Products & Tools, DialTone.med, AuthPulse, ScorePulse. The header logo
+  is a 480px copy (`assets/blue-side-slim-logo-480.png`, 40 KB); the 507 KB original stays for
+  JSON-LD. Blog and Case Studies links are marked active on their own pages.
+- **Blog and case studies** — templates restyled; post lists now show bullets and numbers; the
+  blog index subtitle leads with healthcare.
+- **Contact form** — new "What do you need help with?" field. `js/main.js` puts the choice at
+  the top of the message, so `worker.js` is unchanged. The unused card-reveal script is removed.
+- **Fixes found on the way** — `404.html` uses absolute paths (it is served for any missing
+  path) and loads `main.js` so its menu works; the broken phone link in `sms-terms.html` is
+  repaired.
+
+### Left for the owner to decide
+- `tools.html` still lists DialTone.menu, StratifyAI and Semantic Search, and
+  `healthcare-consulting.html` still names StratifyAI. Only their styling changed.
+- The hero sheet is marked "Sample". Replace it with a redacted page from a real assessment.
+- The founder blurb and "We reply within one business day." are drafts awaiting confirmation.
+- Which number is on the 10DLC registration, before any phone number in `terms.html` or
+  `sms-terms.html` changes.
+
+### Files Modified
+- `index.html`, `tools.html`, `healthcare-consulting.html`, `ai-data-services.html`,
+  `privacy.html`, `terms.html`, `cookies.html`, `sms-terms.html`, `404.html`
+- `sass/abstracts/*`, `sass/base/*`, `sass/components/*`, `sass/layout/*`, `sass/pages/*`
+- `dist/css/main.css` *(generated)*
+- `js/main.js`
+- `src/_includes/head.njk`, `header.njk`, `footer.njk`
+- `src/_layouts/post.njk`, `blog-index.njk`, `case-study.njk`, `src/case-studies.njk`
+- `src/_data/sitemapPages.js` — `lastmod` → 2026-12-06 for `/`, `/tools`,
+  `/healthcare-consulting`, `/ai-data-services`
+- `assets/founder.jpg`, `assets/blue-side-slim-logo-480.png` *(new)*
+- `README.md`, `AGENTS.md` *(this file)*

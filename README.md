@@ -2,42 +2,48 @@
 
 **Smarter Workflows, Stronger Results.**
 
-A modern marketing site for ByteStreams, a SaaS platform for AI-powered workflow
-automation. Built as a static single-page site using the same tech stack as the
-`portfolio2` project — pure HTML, Sass (7-1 architecture), and vanilla JS.
+The marketing site for ByteStreams, a healthcare data and AI consulting studio.
+Static pages in pure HTML, Sass (7-1 architecture), and vanilla JS, with the blog
+and case studies built by Eleventy.
 
 ## ✨ Overview
 
-The site follows the [ByteStreams Brand Kit v1.0](./ByteStreams-Brand-Kit.pdf)
-and the layout in `site/*.png`:
+The site keeps the colours of the [ByteStreams Brand Kit v1.0](./ByteStreams-Brand-Kit.pdf)
+on a light, warm "paper" design (December 2026 redesign). The homepage, top to bottom:
 
-- **Hero** — "Production AI & Data Engineering" headline, CTAs, and four proof stat cards (25+ / 2.8 PB / 9 / 85%)
-- **Services** — Healthcare Consulting and AI & Data Services cards, plus a 3-step "How We Start" block
-- **Built in Our Lab** — DialTone, AuthPulse and StratifyAI as engineering proof, linking to `tools.html`
-- **About** — Company intro + capability checklist
-- **Features** — "How We Build" 3×2 feature grid
-- **Contact** — Contact info + form
-- **Header** — Logo with "Smarter Workflows, Stronger Results." tagline beneath (desktop only);
-  nav is Services (dropdown) / Products / Case Studies / About / Blog, with Contact shown only in the phone menu
-- **Footer** — Row-based site map next to brand block:
+- **Hero** — "Get the authorization approved. Then make sure the money comes in." headline, CTAs,
+  a sample assessment sheet, and a proof strip (25+ / 2.8 PB / 9 / 85%) with client names
+- **Services** — Healthcare Consulting and AI & Data Services (both for healthcare), each a ruled
+  list of offers, plus the three engagement steps
+- **Built in Our Lab** — DialTone.med, AuthPulse and ScorePulse, then three consulting
+  engagements, and the DialTone.med demo line
+- **About** — Company intro, founder card, capability checklist
+- **How we build** — six numbered engineering standards
+- **Contact** — Toll-free and local numbers, email, office, and the form (with a topic field)
+- **Header** — Logo with tagline (desktop only); nav is Services (dropdown) / Products /
+  Case Studies / About / Blog; toll-free number 855-251-8277; "Book an Assessment" button.
+  Contact appears only in the phone menu
+- **Footer** — Row-based site map next to the brand block:
   - Company -> About -> Healthcare Consulting -> AI & Data Services -> Case Studies -> Customer Login
-  - Product -> Products & Tools / DialTone.menu / DialTone.med / ScorePulse or How We Build (varies by page)
+  - Product -> Products & Tools -> DialTone.med -> AuthPulse -> ScorePulse
   - Legal -> Privacy -> Terms -> SMS Terms -> Cookie Policy
-  - Social icons link to LinkedIn, X / Twitter, and GitHub
-- **Legal pages** — Dedicated `privacy.html`, `terms.html`, `cookies.html`,
-  and `sms-terms.html`
-- **404** — Branded `404.html` for not-found responses
+  - Toll-free number and text links to LinkedIn, X and GitHub
+- **Service and product pages** — `healthcare-consulting.html`, `ai-data-services.html`, `tools.html`
+- **Legal pages** — `privacy.html`, `terms.html`, `cookies.html`, `sms-terms.html`
+- **404** — Branded `404.html`, served for any missing path, so its links are absolute
 
-Dark-mode-first per brand guidelines (§7.1), with an alternate light palette
-already wired up via `body[data-theme="light"]`.
+The header and footer are repeated in every static page and in `src/_includes/header.njk` and
+`footer.njk` for the blog and case studies. Change them in all of those places together.
+`portal.html` and `admin.html` carry their own inline styles and are not part of the redesign.
 
 ## 🛠️ Tech Stack
 
 - HTML5 (semantic, no framework)
 - Sass (dart-sass) with the **7-1** architecture pattern
 - Vanilla JavaScript (no bundlers)
-- Inter + JetBrains Mono (Google Fonts)
-- Font Awesome 6 (CDN)
+- Eleventy for the blog and case studies (`src/` → `public/`)
+- Newsreader (headlines), Inter (body), JetBrains Mono (labels and figures), from Google Fonts
+- No icon font: arrows are text characters and status dots are drawn in CSS
 
 ## 🚀 Quick Start
 
@@ -99,7 +105,7 @@ bytestreams/
 │   ├── base/        # _reset.scss, _typography.scss
 │   ├── layout/      # _header.scss, _footer.scss
 │   ├── components/  # _buttons.scss, _cards.scss, _contact-form.scss
-│   ├── pages/       # _home.scss
+│   ├── pages/       # _home.scss, _tools.scss, _blog.scss
 │   └── main.scss    # entry point
 ├── dist/css/main.css   # generated — do not edit
 ├── assets/             # logos, favicon, brand marks
@@ -109,14 +115,16 @@ bytestreams/
 
 ## 🎨 Design Tokens
 
-All colors, type sizes, spacing, radii, and motion values in
-`sass/abstracts/_variables.scss` are pulled directly from the Brand Kit:
+Colors, type sizes, spacing, radii, depth and motion values live in
+`sass/abstracts/_variables.scss`:
 
-- Primary: **Stream Blue `#2563EB`**, hover Flow Blue `#3B82F6`
-- Secondary: **Data Teal `#06B6D4`**, gradient `#2563EB → #06B6D4` @ 135°
-- Dark surfaces: Void / Carbon / Slate / Edge
-- Typography: Inter (body/headings), JetBrains Mono (code)
-- 4px spacing unit, radii 4 / 8 / 12 / 16 / 9999px
+- Brand: **Stream Blue `#2563EB`**, Deep Stream `#1D4ED8` (links), Data Teal `#06B6D4`,
+  green `#10B981`, amber `#F59E0B`; gradient blue → teal → green
+- Surfaces: paper `#F5EFE3`, sheet `#FFFDF8` (raised cards), ink `#18222F` (text and rules).
+  There are no dark sections
+- Depth: `$lift` for raised sheets, `$well` for the recessed tray, pressable buttons
+- Typography: Newsreader (headlines), Inter (body), JetBrains Mono (labels, figures, code)
+- 4px spacing unit, radii 6 / 10 / 14 / 28 / 9999px
 
 ## ♿ Accessibility
 

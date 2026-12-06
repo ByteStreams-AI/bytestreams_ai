@@ -1,75 +1,42 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
-// Headings ---------------------------------------------------------------
+// Headings: serif display face -------------------------------------------
 h1, h2, h3, h4, h5, h6 {
-  font-family: $font-primary;
-  color: var(--text);
-  font-weight: $weight-bold;
+  font-family: $font-display;
+  font-weight: $weight-medium;
+  letter-spacing: $ls-display;
+  color: $ink;
   margin: 0 0 $space-md;
 }
 
-h1 {
-  font-size: $font-size-h1;
-  line-height: $lh-h1;
-  letter-spacing: $ls-h1;
-}
-
-h2 {
-  font-size: $font-size-h2;
-  line-height: $lh-h2;
-  letter-spacing: $ls-h2;
-  font-weight: $weight-semi;
-}
-
-h3 {
-  font-size: $font-size-h3;
-  line-height: $lh-h3;
-  letter-spacing: $ls-h3;
-  font-weight: $weight-semi;
-}
-
-h4 {
-  font-size: $font-size-h4;
-  line-height: $lh-h4;
-  letter-spacing: $ls-h4;
-  font-weight: $weight-semi;
-}
+h1 { font-size: $font-size-h1; line-height: $lh-tight; }
+h2 { font-size: $font-size-h2; line-height: 1.15; }
+h3 { font-size: $font-size-h3; line-height: $lh-heading; }
+h4 { font-size: $font-size-h4; line-height: 1.3; }
 
 // Body -------------------------------------------------------------------
 p {
   margin: 0 0 $space-md;
-  color: var(--text-muted);
-  font-size: $font-size-base;
+  color: $ink-soft;
   line-height: $lh-body;
-
-  &.lead {
-    font-size: 1.125rem;
-    color: var(--text-muted);
-  }
-
-  &.small {
-    font-size: $font-size-small;
-    line-height: $lh-small;
-    letter-spacing: $ls-small;
-  }
 }
 
-// UI labels
+// Small monospace caption above headings
+.eyebrow {
+  @include label;
+  margin: 0;
+}
+
+// Monospace numerals: phone numbers, figures
+.num {
+  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
+}
+
 label,
 .ui-label {
-  font-weight: $weight-medium;
-  font-size: $font-size-small;
-  color: var(--text);
-  letter-spacing: $ls-small;
-}
-
-// Tiny / metadata
-.tiny {
-  font-size: $font-size-tiny;
-  line-height: $lh-small;
-  letter-spacing: $ls-tiny;
-  color: var(--text-muted);
+  @include label;
 }
 
 // Code -------------------------------------------------------------------
@@ -82,25 +49,31 @@ samp {
 }
 
 code {
-  background: var(--elevated);
-  color: var(--text);
+  background: $paper-deep;
+  color: $ink;
   padding: 2px 6px;
   border-radius: $radius-sm;
 }
 
-// Strong / em
 strong { font-weight: $weight-semi; }
 em     { font-style: italic; }
 
-// Gradient headline helper
-.gradient-text {
-  @include inherit-text-color;
+// Status pill ------------------------------------------------------------
+.pill {
+  @include pill;
+
+  &--ok   { --dot: #{$signal-green}; }
+  &--wip  { --dot: #{$byte-amber}; }
+  &--gap  { --dot: #{$dot-error}; }
+  &--info { --dot: #{$stream-blue}; }
 }
 
-// Long-form legal/policy content
+// Long-form legal/policy content -----------------------------------------
 .legal-doc {
-  max-width: 840px;
+  max-width: $container-narrow;
   margin: 0 auto;
+  border-top: 1.5px solid $ink;
+  padding-top: $space-xl;
 
   p,
   ul {
@@ -108,14 +81,20 @@ em     { font-style: italic; }
   }
 
   h2 {
+    font-size: $font-size-h3;
     margin-top: $space-2xl;
     margin-bottom: $space-md;
+  }
+
+  h3 {
+    font-size: $font-size-h4;
+    margin-top: $space-xl;
   }
 
   ul {
     list-style: disc;
     padding-left: $space-lg;
-    color: var(--text-muted);
+    color: $ink-soft;
   }
 
   li {
@@ -124,10 +103,11 @@ em     { font-style: italic; }
   }
 
   strong {
-    color: var(--text);
+    color: $ink;
   }
 
   a {
+    text-decoration: underline;
     word-break: break-word;
   }
 }

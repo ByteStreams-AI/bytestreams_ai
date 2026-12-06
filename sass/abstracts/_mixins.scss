@@ -1,84 +1,85 @@
 @use 'variables' as *;
 
-// ---------- Flex utilities ----------------------------------------------
-@mixin flex-center {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-@mixin flex-between {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-@mixin flex-column {
-  display: flex;
-  flex-direction: column;
-}
-
 // ---------- Container ---------------------------------------------------
 @mixin container($width: $container-max) {
   max-width: $width;
   margin: 0 auto;
   padding: 0 $container-padding;
   width: 100%;
+
+  @media (max-width: #{$bp-mobile - 1}) {
+    padding: 0 20px;
+  }
 }
 
 // ---------- Breakpoints -------------------------------------------------
 @mixin mobile        { @media (max-width: #{$bp-mobile - 1})  { @content; } }
 @mixin tablet-up     { @media (min-width: $bp-mobile)         { @content; } }
+@mixin below-tablet  { @media (max-width: #{$bp-tablet - 1})  { @content; } }
 @mixin desktop       { @media (min-width: $bp-desktop)        { @content; } }
 @mixin wide          { @media (min-width: $bp-wide)           { @content; } }
 @mixin below-desktop { @media (max-width: #{$bp-desktop - 1}) { @content; } }
 
-// ---------- Motion mixins -----------------------------------------------
+// ---------- Motion ------------------------------------------------------
 @mixin transition($props: all, $duration: $motion-standard, $easing: $ease-standard) {
   transition: $props $duration $easing;
 }
 
-@mixin fade-in($duration: $motion-emphasis, $delay: 0s) {
-  opacity: 0;
-  animation: fadeIn $duration $ease-standard $delay forwards;
-}
-
-@mixin slide-up($duration: $motion-emphasis, $delay: 0s) {
-  opacity: 0;
-  transform: translateY(24px);
-  animation: slideUp $duration $ease-standard $delay forwards;
-}
-
-@mixin hover-lift {
-  @include transition(transform box-shadow border-color, $motion-standard);
-
-  &:hover {
-    transform: translateY(-4px);
-    border-color: rgba($stream-blue, 0.45);
-    box-shadow: $shadow-lg;
-  }
-}
-
-// Respect reduced-motion (Brand Kit §8 accessibility note)
 @mixin reduced-motion {
   @media (prefers-reduced-motion: reduce) {
     @content;
   }
 }
 
-// ---------- Surface mixins ----------------------------------------------
-@mixin surface-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+// ---------- Surfaces ----------------------------------------------------
+// Raised sheet of paper
+@mixin sheet($padding: 36px) {
+  background: $sheet;
+  border: 1px solid $rule-soft;
   border-radius: $radius-lg;
-  padding: $space-xl;
+  padding: $padding;
+  box-shadow: $lift;
 }
 
-@mixin inherit-text-color {
-  // Note: background-clip: text can render as a solid rectangle instead of
-  // clipping to glyphs in some production rendering paths. For hero accents,
-  // inherit parent text color for consistent rendering.
-  color: inherit;
+// ---------- Type helpers ------------------------------------------------
+// Small monospace caption: section eyebrows, form labels, table captions
+@mixin label($color: $ink-faint) {
+  font-family: $font-mono;
+  font-weight: $weight-medium;
+  font-size: $font-size-tiny;
+  line-height: 1.4;
+  letter-spacing: $ls-label;
+  text-transform: uppercase;
+  color: $color;
+}
+
+// Status pill with a coloured dot (set --dot to change it)
+@mixin pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  font-family: $font-mono;
+  font-weight: $weight-medium;
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: $ink;
+  background: #fff;
+  border: 1px solid $rule;
+  border-radius: $radius-full;
+  padding: 6px 9px;
+
+  &::before {
+    content: '';
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dot, #{$ink-faint});
+  }
 }
 
 // ---------- Visually hidden ---------------------------------------------

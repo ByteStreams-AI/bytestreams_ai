@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>{% include "head.njk" %}</head>
-<body data-theme="dark">
+<body>
 
 {% include "header.njk" %}
 
@@ -18,7 +18,7 @@
             </nav>
             <h1 class="blog-hero__title">Insights</h1>
             <p class="blog-hero__subtitle">
-                AI automation, data engineering, and workflow optimization — straight from the ByteStreams team.
+                Healthcare operations, data engineering and AI, straight from the ByteStreams team.
             </p>
         </div>
     </section>
@@ -48,11 +48,10 @@
                     <p class="post-card__excerpt">{{ post.data.description }}</p>
                     <div class="post-card__footer">
                         <span class="post-card__read-time">
-                            <i class="fa-regular fa-clock" aria-hidden="true"></i>
                             {{ post.content | readingTime }}
                         </span>
                         <a href="{{ post.url }}" class="post-card__cta" aria-label="Read: {{ post.data.title }}">
-                            Read more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            Read more <span aria-hidden="true">&rarr;</span>
                         </a>
                     </div>
                 </article>
@@ -64,7 +63,7 @@
             <nav class="blog-pagination" aria-label="Blog pagination">
                 {% if pagination.href.previous %}
                 <a href="{{ pagination.href.previous }}" class="btn btn--ghost">
-                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Newer Posts
+                    <span aria-hidden="true">&larr;</span> Newer Posts
                 </a>
                 {% endif %}
                 <span class="blog-pagination__info">
@@ -72,7 +71,7 @@
                 </span>
                 {% if pagination.href.next %}
                 <a href="{{ pagination.href.next }}" class="btn btn--ghost">
-                    Older Posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    Older Posts <span aria-hidden="true">&rarr;</span>
                 </a>
                 {% endif %}
             </nav>
@@ -85,6 +84,6 @@
 
 {% include "footer.njk" %}
 
-<script src="/js/main.js" defer></script>
+<script src="/js/main.js?v=20261206a" defer></script>
 </body>
 </html>
