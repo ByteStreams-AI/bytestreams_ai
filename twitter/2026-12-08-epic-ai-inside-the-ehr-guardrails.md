@@ -1,7 +1,7 @@
 # Twitter Thread
 # Post: Epic AI Is Inside the Workflow. The Guardrails Are Yours.
 # Blog URL: https://bytestreams.ai/blog/epic-ai-inside-the-ehr-guardrails/
-# Date: 2026-12-10
+# Date: 2026-12-08
 # Status: DRAFT
 # Written with the post, not by scripts/social-gen.js
 # ─────────────────────────────────────────────────────────────────────────────
