@@ -7,7 +7,7 @@
 // Priority: homepage 1.0, content pages 0.8, legal 0.3. Never list 404.html.
 module.exports = [
   { path: "/",                      lastmod: "2026-12-06", changefreq: "weekly",  priority: "1.0" },
-  { path: "/tools",                 lastmod: "2026-12-06", changefreq: "monthly", priority: "0.8" },
+  { path: "/tools",                 lastmod: "2026-12-13", changefreq: "monthly", priority: "0.8" },
   { path: "/healthcare-consulting", lastmod: "2026-12-06", changefreq: "monthly", priority: "0.8" },
   { path: "/ai-data-services",      lastmod: "2026-12-06", changefreq: "monthly", priority: "0.8" },
   { path: "/privacy",               lastmod: "2026-04-22", changefreq: "yearly",  priority: "0.3" },
