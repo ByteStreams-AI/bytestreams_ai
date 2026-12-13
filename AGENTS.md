@@ -420,3 +420,42 @@ the redesign does not undo them: ScorePulse shown without "by ByteStreams" (`too
   `/healthcare-consulting`, `/ai-data-services`
 - `assets/founder.jpg`, `assets/blue-side-slim-logo-480.png` *(new)*
 - `README.md`, `AGENTS.md` *(this file)*
+
+---
+
+## 2026-12-13 — `feat/watchpulse-products`
+
+**Agent:** Claude Code
+
+The owner asked for the DialTone.menu card on the Products page to be replaced by WatchPulse,
+with the copy written for it. The card was written on 2026-12-12 and deployed the next day at
+the owner's word.
+
+### Changes Made
+- **Products page** (`tools.html`) — the DialTone.menu card in the fourth slot is replaced by a
+  **WatchPulse** card (`#watchpulse`, status "In Development", CTA to the contact form). The
+  tagline follows AuthPulse and ScorePulse: "Every silent failure, out loud."
+- **Structured data** — ItemList position 4 is now WatchPulse, a `SoftwareApplication` at
+  `https://bytestreams.ai/tools#watchpulse`, described as in development. DialTone.menu is
+  dropped from the list.
+- **Meta** — description, keywords, Open Graph and Twitter text name WatchPulse. The
+  description is 156 characters: "SaaS" and "developer" were cut to stay inside the
+  140 to 160 rule above.
+
+The card claims only what the engine does today in a local run: a system checks itself and
+sends a result, and the engine notices a failed check and a system that stops reporting.
+WatchPulse is not deployed, so the card says "In Development" and carries no pricing, no site
+link and no customer claim.
+
+### Left for the owner to decide
+- The DialTone.med card on the same page still ends "the same production-grade voice stack
+  powering DialTone.menu".
+- The card shows the WatchPulse name without a trademark symbol, as every product on the page
+  does. WatchPulse gets no site of its own and is sold under the ByteStreams brand, so this
+  card is its public page.
+- WatchPulse is not in the footer Product row or the homepage's "Built in Our Lab" band.
+
+### Files Modified
+- `tools.html`
+- `src/_data/sitemapPages.js` — `/tools` `lastmod` → 2026-12-13
+- `AGENTS.md` *(this file)*
