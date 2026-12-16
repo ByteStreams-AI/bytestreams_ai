@@ -491,3 +491,28 @@ cached references to it still resolve.
 - `src/_includes/head.njk`
 - `worker.js`
 - `AGENTS.md` *(this file)*
+
+---
+
+## 2026-12-16 — `feat/brand-mark-email-docs`
+
+**Agent:** Claude Code
+
+The owner asked for two versions of the new favicon mark to use outside the site: one for an
+email signature and a monochrome one for documents such as a CV or resume.
+
+### Changes Made
+- **Email** (`assets/bytestreams-mark-96.png`) — the colour cloud and gear on a transparent
+  background, 96px, generated from `assets/favicon.svg`. Email clients do not show SVG, so
+  this is a PNG. It is served at `https://bytestreams.ai/assets/bytestreams-mark-96.png`.
+- **Documents** (`assets/bytestreams-mark-mono.svg`, `assets/bytestreams-mark-mono-512.png`)
+  — the same mark in black. The cloud has a notch cut around the gear, because in one colour
+  the two shapes would otherwise join where they touch. The SVG is plain outlines with no
+  mask, so Word can open and recolour it.
+
+No page links to these files. If `assets/favicon.svg` changes, regenerate all three.
+
+### Files Modified
+- `assets/bytestreams-mark-96.png`, `assets/bytestreams-mark-mono.svg`,
+  `assets/bytestreams-mark-mono-512.png` *(new)*
+- `AGENTS.md` *(this file)*
