@@ -459,3 +459,35 @@ link and no customer claim.
 - `tools.html`
 - `src/_data/sitemapPages.js` — `/tools` `lastmod` → 2026-12-13
 - `AGENTS.md` *(this file)*
+
+---
+
+## 2026-12-16 — `fix/favicon`
+
+**Agent:** Claude Code
+
+The owner reported the favicon as not working on the live site. The file was being served,
+but the icon was a detailed dark tile with thin lines and tagline text, so at tab size it
+shrank to a near-black square. The owner chose a new mark from five drafts: the cloud and
+gear from the logo, in the brand blue and green.
+
+### Changes Made
+- **Icon** (`assets/favicon.svg`) — replaced the unused "B" tile with the cloud and gear
+  mark. `assets/favicon.ico` (16, 32 and 48px) and `assets/apple-touch-icon.png` (180px, on
+  the paper background) are generated from it. If the SVG changes, regenerate both.
+- **Icon tags** — every static page and `src/_includes/head.njk` now link `/favicon.ico`,
+  the SVG and the Apple touch icon, all with absolute paths.
+- **Worker** (`worker.js`) — `/favicon.ico` now serves the real `.ico` file. It used to
+  return the SVG, which clients that expect an `.ico` cannot read.
+
+`assets/bytestreams-icon-256.svg` is no longer linked from any page. It stays in the repo so
+cached references to it still resolve.
+
+### Files Modified
+- `assets/favicon.svg`, `assets/favicon.ico` *(new)*, `assets/apple-touch-icon.png` *(new)*
+- `index.html`, `tools.html`, `healthcare-consulting.html`, `ai-data-services.html`,
+  `privacy.html`, `terms.html`, `cookies.html`, `sms-terms.html`, `404.html`, `portal.html`,
+  `admin.html`
+- `src/_includes/head.njk`
+- `worker.js`
+- `AGENTS.md` *(this file)*
