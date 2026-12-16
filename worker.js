@@ -149,11 +149,11 @@ function handleRobots(url) {
 }
 
 async function handleFavicon(request, env) {
-  // Browsers request `/favicon.ico` by default even when the HTML declares
-  // a different favicon (ours is the SVG icon in `/assets/`). Rewrite to
-  // the actual asset path so the tab icon still renders cleanly.
+  // Browsers and crawlers request `/favicon.ico` by default, and the pages
+  // link it for clients that don't take the SVG icon. The file lives in
+  // `/assets/`, so rewrite to the actual asset path.
   const faviconUrl = new URL(request.url);
-  faviconUrl.pathname = '/assets/bytestreams-icon-256.svg';
+  faviconUrl.pathname = '/assets/favicon.ico';
   const faviconRequest = new Request(faviconUrl.toString(), request);
   try {
     const response = await env.ASSETS.fetch(faviconRequest);
